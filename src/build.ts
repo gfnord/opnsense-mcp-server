@@ -30,10 +30,17 @@ const TOOLS = ${JSON.stringify(toolsData.tools, null, 2)};
 const METHOD_DOCS = ${JSON.stringify(toolsData.methodDocs, null, 2)};
 
 // Maps a tool call's params onto the client method's positional arguments.
-// Path arguments become single encoded URL segments, and tool input never reaches
-// the axios request config, so it can't redirect a request or its credentials.
+// OPNsense routes on the raw request path and doesn't percent-decode it, so path
+// arguments are sent as-is and must be one plain segment: no separators, escapes,
+// whitespace or dot segments. Tool input never reaches the axios request config,
+// so it can't redirect a request or its credentials.
 function buildCallArguments(methodName, signature, input) {
   const usage = methodName + '(' + signature.join(', ') + ')';
+  const pathArg = value => {
+    const text = typeof value === 'number' && Number.isFinite(value) ? String(value) : value;
+    return typeof text === 'string' && text !== '' && text !== '.' && text !== '..' &&
+      !/[\\/?#%\\\\\\s\\x00-\\x1f\\x7f]/.test(text) ? text : null;
+  };
   let rest = { ...input };
   const callArgs = [];
   for (const name of signature) {
@@ -51,13 +58,12 @@ function buildCallArguments(methodName, signature, input) {
     }
     const value = rest[name];
     delete rest[name];
-    if (typeof value === 'boolean') {
-      callArgs.push(value ? '1' : '0');
-    } else if ((typeof value === 'string' && value !== '') || (typeof value === 'number' && Number.isFinite(value))) {
-      callArgs.push(encodeURIComponent(String(value)));
-    } else {
-      throw new Error("Missing or invalid path parameter '" + name + "' (string, number or boolean). Usage: " + usage);
+    const segment = typeof value === 'boolean' ? (value ? '1' : '0') : pathArg(value);
+    if (segment === null) {
+      throw new Error("Missing or invalid path parameter '" + name + "': expected a string, number or boolean " +
+        "without / ? # % \\\\ or whitespace. Usage: " + usage);
     }
+    callArgs.push(segment);
   }
   const unknown = Object.keys(rest);
   if (unknown.length > 0) {

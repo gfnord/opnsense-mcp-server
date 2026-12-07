@@ -181,7 +181,7 @@ The modular MCP server provides your AI assistant with 88 module-based tools. Ea
 }
 ```
 
-`params` keys are matched to the method's arguments by name. URL path arguments (`uuid`, `enabled`, `alias`, ...) must be strings, numbers or booleans (booleans become `1`/`0`). For methods that send a request body, pass it as `data`; without `data`, the remaining params form the body. Missing or unknown params are rejected with the method's signature, e.g. `aliasSetItem(uuid, data)`.
+`params` keys are matched to the method's arguments by name. URL path arguments (`uuid`, `enabled`, `alias`, ...) must be strings, numbers or booleans (booleans become `1`/`0`). OPNsense doesn't decode percent-escapes in the path, so they are sent as-is and can't contain `/ ? # % \` or whitespace. For methods that send a request body, pass it as `data`; without `data`, the remaining params form the body. Missing or unknown params are rejected with the method's signature, e.g. `aliasSetItem(uuid, data)`.
 
 **Example prompts:**
 
