@@ -26,6 +26,43 @@ const TOOLS = ${JSON.stringify(toolsData.tools, null, 2)};
 // Method documentation for help
 const METHOD_DOCS = ${JSON.stringify(toolsData.methodDocs, null, 2)};
 
+// Maps a tool call's params onto the client method's positional arguments.
+// Path arguments become single encoded URL segments, and tool input never reaches
+// the axios request config, so it can't redirect a request or its credentials.
+function buildCallArguments(methodName, signature, input) {
+  const usage = methodName + '(' + signature.join(', ') + ')';
+  let rest = { ...input };
+  const callArgs = [];
+  for (const name of signature) {
+    if (name === 'data') {
+      let body;
+      if ('data' in rest) {
+        body = rest.data;
+        delete rest.data;
+      } else if (Object.keys(rest).length > 0) {
+        body = rest;
+        rest = {};
+      }
+      callArgs.push(body);
+      continue;
+    }
+    const value = rest[name];
+    delete rest[name];
+    if (typeof value === 'boolean') {
+      callArgs.push(value ? '1' : '0');
+    } else if ((typeof value === 'string' && value !== '') || (typeof value === 'number' && Number.isFinite(value))) {
+      callArgs.push(encodeURIComponent(String(value)));
+    } else {
+      throw new Error("Missing or invalid path parameter '" + name + "' (string, number or boolean). Usage: " + usage);
+    }
+  }
+  const unknown = Object.keys(rest);
+  if (unknown.length > 0) {
+    throw new Error('Unknown parameter(s): ' + unknown.join(', ') + '. Usage: ' + usage);
+  }
+  return callArgs;
+}
+
 class OPNsenseMCPServer {
   constructor(config) {
     this.config = config;
@@ -160,14 +197,11 @@ class OPNsenseMCPServer {
     
     // Extract params, excluding the method field
     const { method: _, params = {}, ...otherArgs } = args;
-    const callParams = { ...params, ...otherArgs };
-    
-    // Only pass parameters if there are any
-    if (Object.keys(callParams).length > 0) {
-      return await method.call(moduleObj, callParams);
-    } else {
-      return await method.call(moduleObj);
+    if (params === null || typeof params !== 'object' || Array.isArray(params)) {
+      throw new Error("'params' must be an object");
     }
+    const callArgs = buildCallArguments(args.method, tool.parameters[args.method], { ...params, ...otherArgs });
+    return await method.apply(moduleObj, callArgs);
   }
 
   async start() {

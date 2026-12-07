@@ -15,6 +15,7 @@ interface ModularToolDefinition {
   module: string;
   submodule?: string;
   methods: string[];
+  parameters: Record<string, string[]>;
   inputSchema: any;
 }
 
@@ -30,6 +31,24 @@ function getModuleMethods(obj: any): string[] {
   );
 }
 
+// Get each method's positional arguments, minus the trailing axios `config`.
+// The server binds tool params to these names, so a method whose source can't
+// be parsed must fail generation instead of being called with the wrong arguments.
+function getMethodParameters(obj: object, methods: string[]): Record<string, string[]> {
+  const proto: Record<string, unknown> = Object.getPrototypeOf(obj);
+  const parameters: Record<string, string[]> = {};
+  for (const method of methods) {
+    const fn = proto[method];
+    const params = typeof fn === 'function' ? fn.toString().match(/^(?:async\s+)?[\w$]+\s*\(([^)]*)\)/)?.[1] : undefined;
+    const names = params ? params.split(',').map(name => name.trim()).filter(Boolean) : [];
+    if (names.pop() !== 'config' || names.includes('config')) {
+      throw new Error(`Unexpected signature for ${method}: ${params ?? 'unparseable'}`);
+    }
+    parameters[method] = names;
+  }
+  return parameters;
+}
+
 // Generate schema for modular tools
 function generateModularSchema(methods: string[]): any {
   return {
@@ -42,20 +61,19 @@ function generateModularSchema(methods: string[]): any {
       },
       params: {
         type: 'object',
-        description: 'Parameters for the method (varies by method)',
+        description:
+          'Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; ' +
+          'booleans become 1/0. For methods that send a request body, pass it as "data" ' +
+          '(e.g. {"uuid": "...", "data": {"alias": {...}}}); without "data", the remaining params form the body. ' +
+          'Wrong or missing params return the method signature.',
         properties: {
-          // Common parameters that many methods use
           uuid: {
             type: 'string',
-            description: 'Item UUID (for get/set/del operations)'
+            description: 'Item UUID (for get/set/del/toggle operations)'
           },
           data: {
             type: 'object',
-            description: 'Configuration data (for set operations)'
-          },
-          item: {
-            type: 'object',
-            description: 'Item data (for add/set operations)'
+            description: 'Request body (for add/set/search and other POST operations)'
           },
           searchPhrase: {
             type: 'string',
@@ -89,6 +107,7 @@ if (coreMethods.length > 0) {
     description: `Core system management - ${coreMethods.length} available methods including: ${coreMethods.slice(0, 5).join(', ')}...`,
     module: 'core',
     methods: coreMethods,
+    parameters: getMethodParameters(client.core, coreMethods),
     inputSchema: generateModularSchema(coreMethods)
   });
 }
@@ -101,6 +120,7 @@ if (firewallMethods.length > 0) {
     description: `Firewall management - ${firewallMethods.length} available methods including: ${firewallMethods.slice(0, 5).join(', ')}...`,
     module: 'firewall',
     methods: firewallMethods,
+    parameters: getMethodParameters(client.firewall, firewallMethods),
     inputSchema: generateModularSchema(firewallMethods)
   });
 }
@@ -113,6 +133,7 @@ if (authMethods.length > 0) {
     description: `Authentication management - ${authMethods.length} available methods including: ${authMethods.slice(0, 5).join(', ')}...`,
     module: 'auth',
     methods: authMethods,
+    parameters: getMethodParameters(client.auth, authMethods),
     inputSchema: generateModularSchema(authMethods)
   });
 }
@@ -125,6 +146,7 @@ if (interfacesMethods.length > 0) {
     description: `Network interfaces management - ${interfacesMethods.length} available methods including: ${interfacesMethods.slice(0, 5).join(', ')}...`,
     module: 'interfaces',
     methods: interfacesMethods,
+    parameters: getMethodParameters(client.interfaces, interfacesMethods),
     inputSchema: generateModularSchema(interfacesMethods)
   });
 }
@@ -147,6 +169,7 @@ directModules.forEach(moduleName => {
         description: `${moduleName.charAt(0).toUpperCase() + moduleName.slice(1)} management - ${methods.length} available methods including: ${methods.slice(0, 5).join(', ')}...`,
         module: moduleName,
         methods: methods,
+        parameters: getMethodParameters(module, methods),
         inputSchema: generateModularSchema(methods)
       });
     }
@@ -176,6 +199,7 @@ allPluginMethods.forEach(({ plugin, methods }) => {
     module: 'plugins',
     submodule: plugin,
     methods: methods,
+    parameters: getMethodParameters(plugins[plugin], methods),
     inputSchema: generateModularSchema(methods)
   });
 });

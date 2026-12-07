@@ -63,6 +63,142 @@ const TOOLS = [
       "tunablesSet",
       "tunablesSetItem"
     ],
+    "parameters": {
+      "backupBackups": [
+        "host"
+      ],
+      "backupDeleteBackup": [
+        "backup"
+      ],
+      "backupDiff": [
+        "host",
+        "backup1",
+        "backup2"
+      ],
+      "backupDownload": [
+        "host",
+        "backup"
+      ],
+      "backupProviders": [],
+      "backupRevertBackup": [
+        "backup"
+      ],
+      "dashboardGetDashboard": [],
+      "dashboardPicture": [],
+      "dashboardProductInfoFeed": [],
+      "dashboardRestoreDefaults": [
+        "data"
+      ],
+      "dashboardSaveWidgets": [
+        "data"
+      ],
+      "hasyncGet": [],
+      "hasyncReconfigure": [
+        "data"
+      ],
+      "hasyncSet": [
+        "data"
+      ],
+      "hasyncStatusRemoteService": [
+        "action",
+        "service",
+        "serviceId"
+      ],
+      "hasyncStatusRestart": [
+        "service",
+        "serviceId",
+        "data"
+      ],
+      "hasyncStatusRestartAll": [
+        "service",
+        "serviceId",
+        "data"
+      ],
+      "hasyncStatusServices": [],
+      "hasyncStatusStart": [
+        "service",
+        "serviceId",
+        "data"
+      ],
+      "hasyncStatusStop": [
+        "service",
+        "serviceId",
+        "data"
+      ],
+      "hasyncStatusVersion": [],
+      "menuSearch": [],
+      "menuTree": [],
+      "serviceRestart": [
+        "name",
+        "id",
+        "data"
+      ],
+      "serviceSearch": [],
+      "serviceStart": [
+        "name",
+        "id",
+        "data"
+      ],
+      "serviceStop": [
+        "name",
+        "id",
+        "data"
+      ],
+      "snapshotsActivate": [
+        "uuid",
+        "data"
+      ],
+      "snapshotsAdd": [
+        "data"
+      ],
+      "snapshotsDel": [
+        "uuid",
+        "data"
+      ],
+      "snapshotsGet": [
+        "uuid"
+      ],
+      "snapshotsIsSupported": [],
+      "snapshotsSearch": [],
+      "snapshotsSet": [
+        "uuid",
+        "data"
+      ],
+      "systemDismissStatus": [
+        "data"
+      ],
+      "systemHalt": [
+        "data"
+      ],
+      "systemReboot": [
+        "data"
+      ],
+      "systemStatus": [],
+      "tunablesAddItem": [
+        "data"
+      ],
+      "tunablesDelItem": [
+        "uuid",
+        "data"
+      ],
+      "tunablesGet": [],
+      "tunablesGetItem": [
+        "uuid"
+      ],
+      "tunablesReconfigure": [
+        "data"
+      ],
+      "tunablesReset": [
+        "data"
+      ],
+      "tunablesSet": [
+        "data"
+      ],
+      "tunablesSetItem": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -120,19 +256,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -229,6 +361,209 @@ const TOOLS = [
       "sourceNatSetRule",
       "sourceNatToggleRule"
     ],
+    "parameters": {
+      "aliasAddItem": [
+        "data"
+      ],
+      "aliasDelItem": [
+        "uuid",
+        "data"
+      ],
+      "aliasGet": [],
+      "aliasGetAliasUUID": [
+        "name"
+      ],
+      "aliasGetGeoIP": [],
+      "aliasGetItem": [
+        "uuid"
+      ],
+      "aliasGetTableSize": [],
+      "aliasImport": [
+        "data"
+      ],
+      "aliasListCategories": [],
+      "aliasListCountries": [],
+      "aliasListNetworkAliases": [],
+      "aliasListUserGroups": [],
+      "aliasReconfigure": [
+        "data"
+      ],
+      "aliasSet": [
+        "data"
+      ],
+      "aliasSetItem": [
+        "uuid",
+        "data"
+      ],
+      "aliasToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "aliasUtilAdd": [
+        "alias",
+        "data"
+      ],
+      "aliasUtilAliases": [],
+      "aliasUtilDelete": [
+        "alias",
+        "data"
+      ],
+      "aliasUtilFindReferences": [
+        "data"
+      ],
+      "aliasUtilFlush": [
+        "alias",
+        "data"
+      ],
+      "aliasUtilList": [
+        "alias"
+      ],
+      "aliasUtilUpdateBogons": [],
+      "categoryAddItem": [
+        "data"
+      ],
+      "categoryDelItem": [
+        "uuid",
+        "data"
+      ],
+      "categoryGet": [],
+      "categoryGetItem": [
+        "uuid"
+      ],
+      "categorySet": [
+        "data"
+      ],
+      "categorySetItem": [
+        "uuid",
+        "data"
+      ],
+      "filterBaseApply": [
+        "rollbackRevision",
+        "data"
+      ],
+      "filterBaseCancelRollback": [
+        "rollbackRevision",
+        "data"
+      ],
+      "filterBaseGet": [],
+      "filterBaseListCategories": [],
+      "filterBaseListNetworkSelectOptions": [],
+      "filterBaseRevert": [
+        "revision",
+        "data"
+      ],
+      "filterBaseSavepoint": [
+        "data"
+      ],
+      "filterBaseSet": [
+        "data"
+      ],
+      "filterAddRule": [
+        "data"
+      ],
+      "filterDelRule": [
+        "uuid",
+        "data"
+      ],
+      "filterGetInterfaceList": [],
+      "filterGetRule": [
+        "uuid"
+      ],
+      "filterMoveRuleBefore": [
+        "selectedUuid",
+        "targetUuid",
+        "data"
+      ],
+      "filterSetRule": [
+        "uuid",
+        "data"
+      ],
+      "filterToggleRule": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "filterUtilRuleStats": [],
+      "groupAddItem": [
+        "data"
+      ],
+      "groupDelItem": [
+        "uuid",
+        "data"
+      ],
+      "groupGet": [],
+      "groupGetItem": [
+        "uuid"
+      ],
+      "groupReconfigure": [
+        "data"
+      ],
+      "groupSet": [
+        "data"
+      ],
+      "groupSetItem": [
+        "uuid",
+        "data"
+      ],
+      "nptAddRule": [
+        "data"
+      ],
+      "nptDelRule": [
+        "uuid",
+        "data"
+      ],
+      "nptGetRule": [
+        "uuid"
+      ],
+      "nptSetRule": [
+        "uuid",
+        "data"
+      ],
+      "nptToggleRule": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "oneToOneAddRule": [
+        "data"
+      ],
+      "oneToOneDelRule": [
+        "uuid",
+        "data"
+      ],
+      "oneToOneGetRule": [
+        "uuid"
+      ],
+      "oneToOneSetRule": [
+        "uuid",
+        "data"
+      ],
+      "oneToOneToggleRule": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "sourceNatAddRule": [
+        "data"
+      ],
+      "sourceNatDelRule": [
+        "uuid",
+        "data"
+      ],
+      "sourceNatGetRule": [
+        "uuid"
+      ],
+      "sourceNatSetRule": [
+        "uuid",
+        "data"
+      ],
+      "sourceNatToggleRule": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -307,19 +642,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -368,6 +699,62 @@ const TOOLS = [
       "userSet",
       "userUpload"
     ],
+    "parameters": {
+      "groupAdd": [
+        "data"
+      ],
+      "groupDel": [
+        "uuid",
+        "data"
+      ],
+      "groupGet": [
+        "uuid"
+      ],
+      "groupSet": [
+        "uuid",
+        "data"
+      ],
+      "privGet": [],
+      "privGetItem": [
+        "id"
+      ],
+      "privSearch": [],
+      "privSet": [
+        "data"
+      ],
+      "privSetItem": [
+        "id",
+        "data"
+      ],
+      "userAdd": [
+        "data"
+      ],
+      "userAddApiKey": [
+        "username",
+        "data"
+      ],
+      "userDel": [
+        "uuid",
+        "data"
+      ],
+      "userDelApiKey": [
+        "id",
+        "data"
+      ],
+      "userDownload": [],
+      "userGet": [
+        "uuid"
+      ],
+      "userNewOtpSeed": [],
+      "userSearchApiKey": [],
+      "userSet": [
+        "uuid",
+        "data"
+      ],
+      "userUpload": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -398,19 +785,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -503,6 +886,189 @@ const TOOLS = [
       "vxlanSettingsSet",
       "vxlanSettingsSetItem"
     ],
+    "parameters": {
+      "gifSettingsAddItem": [
+        "data"
+      ],
+      "gifSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "gifSettingsGet": [],
+      "gifSettingsGetIfOptions": [],
+      "gifSettingsGetItem": [
+        "uuid"
+      ],
+      "gifSettingsReconfigure": [
+        "data"
+      ],
+      "gifSettingsSet": [
+        "data"
+      ],
+      "gifSettingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "greSettingsAddItem": [
+        "data"
+      ],
+      "greSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "greSettingsGet": [],
+      "greSettingsGetIfOptions": [],
+      "greSettingsGetItem": [
+        "uuid"
+      ],
+      "greSettingsReconfigure": [
+        "data"
+      ],
+      "greSettingsSet": [
+        "data"
+      ],
+      "greSettingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "laggSettingsAddItem": [
+        "data"
+      ],
+      "laggSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "laggSettingsGet": [],
+      "laggSettingsGetItem": [
+        "uuid"
+      ],
+      "laggSettingsReconfigure": [
+        "data"
+      ],
+      "laggSettingsSet": [
+        "data"
+      ],
+      "laggSettingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "loopbackSettingsAddItem": [
+        "data"
+      ],
+      "loopbackSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "loopbackSettingsGet": [],
+      "loopbackSettingsGetItem": [
+        "uuid"
+      ],
+      "loopbackSettingsReconfigure": [
+        "data"
+      ],
+      "loopbackSettingsSet": [
+        "data"
+      ],
+      "loopbackSettingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "neighborSettingsAddItem": [
+        "data"
+      ],
+      "neighborSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "neighborSettingsGet": [],
+      "neighborSettingsGetItem": [
+        "uuid"
+      ],
+      "neighborSettingsReconfigure": [
+        "data"
+      ],
+      "neighborSettingsSet": [
+        "data"
+      ],
+      "neighborSettingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "overviewExport": [],
+      "overviewGetInterface": [
+        "interfaceName"
+      ],
+      "overviewInterfacesInfo": [
+        "details"
+      ],
+      "overviewReloadInterface": [
+        "identifier"
+      ],
+      "vipSettingsAddItem": [
+        "data"
+      ],
+      "vipSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "vipSettingsGet": [],
+      "vipSettingsGetItem": [
+        "uuid"
+      ],
+      "vipSettingsGetUnusedVhid": [],
+      "vipSettingsReconfigure": [
+        "data"
+      ],
+      "vipSettingsSet": [
+        "data"
+      ],
+      "vipSettingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "vlanSettingsAddItem": [
+        "data"
+      ],
+      "vlanSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "vlanSettingsGet": [],
+      "vlanSettingsGetItem": [
+        "uuid"
+      ],
+      "vlanSettingsReconfigure": [
+        "data"
+      ],
+      "vlanSettingsSet": [
+        "data"
+      ],
+      "vlanSettingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "vxlanSettingsAddItem": [
+        "data"
+      ],
+      "vxlanSettingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "vxlanSettingsGet": [],
+      "vxlanSettingsGetItem": [
+        "uuid"
+      ],
+      "vxlanSettingsReconfigure": [
+        "data"
+      ],
+      "vxlanSettingsSet": [
+        "data"
+      ],
+      "vxlanSettingsSetItem": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -577,19 +1143,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -646,6 +1208,92 @@ const TOOLS = [
       "voucherListVoucherGroups",
       "voucherListVouchers"
     ],
+    "parameters": {
+      "accessApi": [],
+      "accessLogoff": [
+        "zoneid"
+      ],
+      "accessLogon": [
+        "zoneid",
+        "data"
+      ],
+      "serviceDelTemplate": [
+        "uuid",
+        "data"
+      ],
+      "serviceGetTemplate": [
+        "fileid"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceSaveTemplate": [
+        "data"
+      ],
+      "serviceSearchTemplates": [],
+      "sessionConnect": [
+        "zoneid",
+        "data"
+      ],
+      "sessionDisconnect": [
+        "zoneid",
+        "data"
+      ],
+      "sessionList": [
+        "zoneid"
+      ],
+      "sessionSearch": [],
+      "sessionZones": [],
+      "settingsAddZone": [
+        "data"
+      ],
+      "settingsDelZone": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetZone": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetZone": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleZone": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "voucherDropExpiredVouchers": [
+        "provider",
+        "group",
+        "data"
+      ],
+      "voucherDropVoucherGroup": [
+        "provider",
+        "group",
+        "data"
+      ],
+      "voucherExpireVoucher": [
+        "provider",
+        "data"
+      ],
+      "voucherGenerateVouchers": [
+        "provider",
+        "data"
+      ],
+      "voucherListProviders": [],
+      "voucherListVoucherGroups": [
+        "provider"
+      ],
+      "voucherListVouchers": [
+        "provider",
+        "group"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -684,19 +1332,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -734,6 +1378,34 @@ const TOOLS = [
       "settingsSetJob",
       "settingsToggleJob"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "settingsAddJob": [
+        "data"
+      ],
+      "settingsDelJob": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetJob": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetJob": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleJob": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -753,19 +1425,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -802,6 +1470,26 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "leasesDelLease": [
+        "ip",
+        "data"
+      ],
+      "leasesSearchLease": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -820,19 +1508,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -870,6 +1554,27 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "leasesDelLease": [
+        "ip",
+        "data"
+      ],
+      "leasesSearchLease": [],
+      "leasesSearchPrefix": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -889,19 +1594,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -943,6 +1644,48 @@ const TOOLS = [
       "settingsSetRelay",
       "settingsToggleRelay"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "settingsAddDest": [
+        "data"
+      ],
+      "settingsAddRelay": [
+        "data"
+      ],
+      "settingsDelDest": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelRelay": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetDest": [
+        "uuid"
+      ],
+      "settingsGetRelay": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetDest": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetRelay": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleRelay": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -966,19 +1709,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -1098,6 +1837,201 @@ const TOOLS = [
       "trafficTop",
       "trafficStream"
     ],
+    "parameters": {
+      "activityGetActivity": [],
+      "cpuUsageGetCPUType": [],
+      "cpuUsageStream": [],
+      "dnsReverseLookup": [],
+      "dnsDiagnosticsGet": [],
+      "dnsDiagnosticsSet": [
+        "data"
+      ],
+      "firewallDelState": [
+        "stateid",
+        "creatorid",
+        "data"
+      ],
+      "firewallFlushSources": [
+        "data"
+      ],
+      "firewallFlushStates": [
+        "data"
+      ],
+      "firewallKillStates": [
+        "data"
+      ],
+      "firewallListRuleIds": [],
+      "firewallLog": [],
+      "firewallLogFilters": [],
+      "firewallPfStates": [],
+      "firewallPfStatistics": [
+        "section"
+      ],
+      "firewallQueryPfTop": [
+        "data"
+      ],
+      "firewallQueryStates": [
+        "data"
+      ],
+      "firewallStats": [],
+      "firewallStreamLog": [],
+      "interfaceCarpStatus": [
+        "status",
+        "data"
+      ],
+      "interfaceDelRoute": [
+        "data"
+      ],
+      "interfaceFlushArp": [
+        "data"
+      ],
+      "interfaceGetArp": [],
+      "interfaceGetBpfStatistics": [],
+      "interfaceGetInterfaceConfig": [],
+      "interfaceGetInterfaceNames": [],
+      "interfaceGetInterfaceStatistics": [],
+      "interfaceGetMemoryStatistics": [],
+      "interfaceGetNdp": [],
+      "interfaceGetNetisrStatistics": [],
+      "interfaceGetPfsyncNodes": [],
+      "interfaceGetProtocolStatistics": [],
+      "interfaceGetRoutes": [],
+      "interfaceGetSocketStatistics": [],
+      "interfaceGetVipStatus": [],
+      "interfaceSearchArp": [],
+      "interfaceSearchNdp": [],
+      "lvtemplateAddItem": [
+        "data"
+      ],
+      "lvtemplateDelItem": [
+        "uuid",
+        "data"
+      ],
+      "lvtemplateGet": [],
+      "lvtemplateGetItem": [
+        "uuid"
+      ],
+      "lvtemplateSet": [
+        "data"
+      ],
+      "lvtemplateSetItem": [
+        "uuid",
+        "data"
+      ],
+      "netflowCacheStats": [],
+      "netflowGetconfig": [],
+      "netflowIsEnabled": [],
+      "netflowReconfigure": [
+        "data"
+      ],
+      "netflowSetconfig": [],
+      "netflowStatus": [],
+      "networkinsightExport": [
+        "provider",
+        "fromDate",
+        "toDate",
+        "resolution"
+      ],
+      "networkinsightGetInterfaces": [],
+      "networkinsightGetMetadata": [],
+      "networkinsightGetProtocols": [],
+      "networkinsightGetServices": [],
+      "networkinsightTimeserie": [
+        "provider",
+        "measure",
+        "fromDate",
+        "toDate",
+        "resolution",
+        "field",
+        "emulation"
+      ],
+      "networkinsightTop": [
+        "provider",
+        "fromDate",
+        "toDate",
+        "field",
+        "measure",
+        "maxHits"
+      ],
+      "packetCaptureDownload": [
+        "jobid"
+      ],
+      "packetCaptureGet": [],
+      "packetCaptureMacInfo": [
+        "macaddr"
+      ],
+      "packetCaptureRemove": [
+        "jobid",
+        "data"
+      ],
+      "packetCaptureSearchJobs": [],
+      "packetCaptureSet": [
+        "data"
+      ],
+      "packetCaptureStart": [
+        "jobid",
+        "data"
+      ],
+      "packetCaptureStop": [
+        "jobid",
+        "data"
+      ],
+      "packetCaptureView": [
+        "jobid",
+        "detail"
+      ],
+      "pingGet": [],
+      "pingRemove": [
+        "jobid",
+        "data"
+      ],
+      "pingSearchJobs": [],
+      "pingSet": [
+        "data"
+      ],
+      "pingStart": [
+        "jobid",
+        "data"
+      ],
+      "pingStop": [
+        "jobid",
+        "data"
+      ],
+      "portprobeGet": [],
+      "portprobeSet": [
+        "data"
+      ],
+      "systemMemory": [],
+      "systemSystemDisk": [],
+      "systemSystemInformation": [],
+      "systemSystemMbuf": [],
+      "systemSystemResources": [],
+      "systemSystemSwap": [],
+      "systemSystemTemperature": [],
+      "systemSystemTime": [],
+      "systemhealthExportAsCSV": [
+        "rrd",
+        "detail"
+      ],
+      "systemhealthGetInterfaces": [],
+      "systemhealthGetRRDlist": [],
+      "systemhealthGetSystemHealth": [
+        "rrd",
+        "unused",
+        "detail"
+      ],
+      "tracerouteGet": [],
+      "tracerouteSet": [
+        "data"
+      ],
+      "trafficInterface": [],
+      "trafficTop": [
+        "interfaces"
+      ],
+      "trafficStream": [
+        "pollInterval"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1199,19 +2133,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -1276,6 +2206,115 @@ const TOOLS = [
       "settingsSetTag",
       "settingsUploadHosts"
     ],
+    "parameters": {
+      "leasesSearch": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddBoot": [
+        "data"
+      ],
+      "settingsAddDomain": [
+        "data"
+      ],
+      "settingsAddHost": [
+        "data"
+      ],
+      "settingsAddOption": [
+        "data"
+      ],
+      "settingsAddRange": [
+        "data"
+      ],
+      "settingsAddTag": [
+        "data"
+      ],
+      "settingsDelBoot": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelDomain": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelHost": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelOption": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelRange": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelTag": [
+        "uuid",
+        "data"
+      ],
+      "settingsDownloadHosts": [],
+      "settingsGet": [],
+      "settingsGetBoot": [
+        "uuid"
+      ],
+      "settingsGetDomain": [
+        "uuid"
+      ],
+      "settingsGetHost": [
+        "uuid"
+      ],
+      "settingsGetOption": [
+        "uuid"
+      ],
+      "settingsGetRange": [
+        "uuid"
+      ],
+      "settingsGetTag": [
+        "uuid"
+      ],
+      "settingsGetTagList": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetBoot": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetDomain": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetHost": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetOption": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetRange": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetTag": [
+        "uuid",
+        "data"
+      ],
+      "settingsUploadHosts": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1322,19 +2361,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -1390,6 +2425,85 @@ const TOOLS = [
       "firmwareReinstall",
       "firmwareUnlock"
     ],
+    "parameters": {
+      "firmwareAudit": [
+        "data"
+      ],
+      "firmwareChangelog": [
+        "version",
+        "data"
+      ],
+      "firmwareCheck": [
+        "data"
+      ],
+      "firmwareConnection": [
+        "data"
+      ],
+      "firmwareGet": [],
+      "firmwareGetOptions": [],
+      "firmwareHealth": [
+        "data"
+      ],
+      "firmwareInfo": [],
+      "firmwareLog": [
+        "clear",
+        "data"
+      ],
+      "firmwarePoweroff": [
+        "data"
+      ],
+      "firmwareReboot": [
+        "data"
+      ],
+      "firmwareResyncPlugins": [
+        "data"
+      ],
+      "firmwareRunning": [],
+      "firmwareSet": [
+        "data"
+      ],
+      "firmwareStatus": [
+        "data"
+      ],
+      "firmwareSyncPlugins": [
+        "data"
+      ],
+      "firmwareUpdate": [
+        "data"
+      ],
+      "firmwareUpgrade": [
+        "data"
+      ],
+      "firmwareUpgradestatus": [],
+      "firmwareDetails": [
+        "pkgName",
+        "data"
+      ],
+      "firmwareInstall": [
+        "pkgName",
+        "data"
+      ],
+      "firmwareLicense": [
+        "pkgName",
+        "data"
+      ],
+      "firmwareLock": [
+        "pkgName",
+        "data"
+      ],
+      "firmwareRemove": [
+        "pkgName",
+        "data"
+      ],
+      "firmwareReinstall": [
+        "pkgName",
+        "data"
+      ],
+      "firmwareUnlock": [
+        "pkgName",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1427,19 +2541,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -1509,6 +2619,134 @@ const TOOLS = [
       "settingsToggleRuleset",
       "settingsToggleUserRule"
     ],
+    "parameters": {
+      "serviceDropAlertLog": [
+        "data"
+      ],
+      "serviceGetAlertInfo": [
+        "alertId",
+        "fileid"
+      ],
+      "serviceGetAlertLogs": [],
+      "serviceQueryAlerts": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceReloadRules": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "serviceUpdateRules": [
+        "wait",
+        "data"
+      ],
+      "settingsAddPolicy": [
+        "data"
+      ],
+      "settingsAddPolicyRule": [
+        "data"
+      ],
+      "settingsAddUserRule": [
+        "data"
+      ],
+      "settingsCheckPolicyRule": [],
+      "settingsDelPolicy": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelPolicyRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelUserRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetPolicy": [
+        "uuid"
+      ],
+      "settingsGetPolicyRule": [
+        "uuid"
+      ],
+      "settingsGetRuleInfo": [
+        "sid"
+      ],
+      "settingsGetRuleset": [
+        "id"
+      ],
+      "settingsGetRulesetproperties": [],
+      "settingsGetUserRule": [
+        "uuid"
+      ],
+      "settingsListRuleMetadata": [],
+      "settingsListRulesets": [],
+      "settingsSearchInstalledRules": [
+        "data"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetPolicy": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetPolicyRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetRule": [
+        "sid",
+        "data"
+      ],
+      "settingsSetRuleset": [
+        "filename",
+        "data"
+      ],
+      "settingsSetRulesetproperties": [
+        "data"
+      ],
+      "settingsSetUserRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsTogglePolicy": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsTogglePolicyRule": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleRule": [
+        "sids",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleRuleset": [
+        "filenames",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleUserRule": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1560,19 +2798,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -1682,6 +2916,261 @@ const TOOLS = [
       "vtiSet",
       "vtiToggle"
     ],
+    "parameters": {
+      "connectionsAddChild": [
+        "data"
+      ],
+      "connectionsAddConnection": [
+        "data"
+      ],
+      "connectionsAddLocal": [
+        "data"
+      ],
+      "connectionsAddRemote": [
+        "data"
+      ],
+      "connectionsConnectionExists": [
+        "uuid"
+      ],
+      "connectionsDelChild": [
+        "uuid",
+        "data"
+      ],
+      "connectionsDelConnection": [
+        "uuid",
+        "data"
+      ],
+      "connectionsDelLocal": [
+        "uuid",
+        "data"
+      ],
+      "connectionsDelRemote": [
+        "uuid",
+        "data"
+      ],
+      "connectionsGet": [],
+      "connectionsGetChild": [
+        "uuid"
+      ],
+      "connectionsGetConnection": [
+        "uuid"
+      ],
+      "connectionsGetLocal": [
+        "uuid"
+      ],
+      "connectionsGetRemote": [
+        "uuid"
+      ],
+      "connectionsIsEnabled": [],
+      "connectionsSet": [
+        "data"
+      ],
+      "connectionsSetChild": [
+        "uuid",
+        "data"
+      ],
+      "connectionsSetConnection": [
+        "uuid",
+        "data"
+      ],
+      "connectionsSetLocal": [
+        "uuid",
+        "data"
+      ],
+      "connectionsSetRemote": [
+        "uuid",
+        "data"
+      ],
+      "connectionsSwanctl": [],
+      "connectionsToggle": [
+        "enabled",
+        "data"
+      ],
+      "connectionsToggleChild": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "connectionsToggleConnection": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "connectionsToggleLocal": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "connectionsToggleRemote": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "keyPairsAddItem": [
+        "data"
+      ],
+      "keyPairsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "keyPairsGenKeyPair": [
+        "type",
+        "size"
+      ],
+      "keyPairsGet": [],
+      "keyPairsGetItem": [
+        "uuid"
+      ],
+      "keyPairsSet": [
+        "data"
+      ],
+      "keyPairsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "leasesPools": [],
+      "leasesSearch": [],
+      "legacySubsystemApplyConfig": [
+        "data"
+      ],
+      "legacySubsystemStatus": [],
+      "manualSpdAdd": [
+        "data"
+      ],
+      "manualSpdDel": [
+        "uuid",
+        "data"
+      ],
+      "manualSpdGet": [
+        "uuid"
+      ],
+      "manualSpdSet": [
+        "uuid",
+        "data"
+      ],
+      "manualSpdToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "poolsAdd": [
+        "data"
+      ],
+      "poolsDel": [
+        "uuid",
+        "data"
+      ],
+      "poolsGet": [
+        "uuid"
+      ],
+      "poolsSet": [
+        "uuid",
+        "data"
+      ],
+      "poolsToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "preSharedKeysAddItem": [
+        "data"
+      ],
+      "preSharedKeysDelItem": [
+        "uuid",
+        "data"
+      ],
+      "preSharedKeysGet": [],
+      "preSharedKeysGetItem": [
+        "uuid"
+      ],
+      "preSharedKeysSet": [
+        "data"
+      ],
+      "preSharedKeysSetItem": [
+        "uuid",
+        "data"
+      ],
+      "sadDelete": [
+        "id",
+        "data"
+      ],
+      "sadSearch": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "sessionsConnect": [
+        "id",
+        "data"
+      ],
+      "sessionsDisconnect": [
+        "id",
+        "data"
+      ],
+      "sessionsSearchPhase1": [],
+      "sessionsSearchPhase2": [],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ],
+      "spdDelete": [
+        "id",
+        "data"
+      ],
+      "spdSearch": [],
+      "tunnelDelPhase1": [
+        "ikeid",
+        "data"
+      ],
+      "tunnelDelPhase2": [
+        "seqid",
+        "data"
+      ],
+      "tunnelSearchPhase1": [],
+      "tunnelSearchPhase2": [],
+      "tunnelToggle": [
+        "enabled",
+        "data"
+      ],
+      "tunnelTogglePhase1": [
+        "ikeid",
+        "enabled",
+        "data"
+      ],
+      "tunnelTogglePhase2": [
+        "seqid",
+        "enabled",
+        "data"
+      ],
+      "vtiAdd": [
+        "data"
+      ],
+      "vtiDel": [
+        "uuid",
+        "data"
+      ],
+      "vtiGet": [
+        "uuid"
+      ],
+      "vtiSet": [
+        "uuid",
+        "data"
+      ],
+      "vtiToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1773,19 +3262,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -1839,6 +3324,76 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "ctrlAgentGet": [],
+      "ctrlAgentSet": [
+        "data"
+      ],
+      "dhcpv4AddPeer": [
+        "data"
+      ],
+      "dhcpv4AddReservation": [
+        "data"
+      ],
+      "dhcpv4AddSubnet": [
+        "data"
+      ],
+      "dhcpv4DelPeer": [
+        "uuid",
+        "data"
+      ],
+      "dhcpv4DelReservation": [
+        "uuid",
+        "data"
+      ],
+      "dhcpv4DelSubnet": [
+        "uuid",
+        "data"
+      ],
+      "dhcpv4DownloadReservations": [],
+      "dhcpv4Get": [],
+      "dhcpv4GetPeer": [
+        "uuid"
+      ],
+      "dhcpv4GetReservation": [
+        "uuid"
+      ],
+      "dhcpv4GetSubnet": [
+        "uuid"
+      ],
+      "dhcpv4Set": [
+        "data"
+      ],
+      "dhcpv4SetPeer": [
+        "uuid",
+        "data"
+      ],
+      "dhcpv4SetReservation": [
+        "uuid",
+        "data"
+      ],
+      "dhcpv4SetSubnet": [
+        "uuid",
+        "data"
+      ],
+      "dhcpv4UploadReservations": [
+        "data"
+      ],
+      "leases4Search": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1874,19 +3429,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -1941,6 +3492,85 @@ const TOOLS = [
       "settingsToggleService",
       "statusGet"
     ],
+    "parameters": {
+      "serviceCheck": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddAlert": [
+        "data"
+      ],
+      "settingsAddService": [
+        "data"
+      ],
+      "settingsAddTest": [
+        "data"
+      ],
+      "settingsDelAlert": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelService": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelTest": [
+        "uuid",
+        "data"
+      ],
+      "settingsDirty": [],
+      "settingsGet": [],
+      "settingsGetAlert": [
+        "uuid"
+      ],
+      "settingsGetGeneral": [],
+      "settingsGetService": [
+        "uuid"
+      ],
+      "settingsGetTest": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetAlert": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetService": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetTest": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleAlert": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleService": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "statusGet": [
+        "format"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1977,19 +3607,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2047,6 +3673,101 @@ const TOOLS = [
       "serviceStartService",
       "serviceStopService"
     ],
+    "parameters": {
+      "clientOverwritesAdd": [
+        "data"
+      ],
+      "clientOverwritesDel": [
+        "uuid",
+        "data"
+      ],
+      "clientOverwritesGet": [
+        "uuid"
+      ],
+      "clientOverwritesSet": [
+        "uuid",
+        "data"
+      ],
+      "clientOverwritesToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "exportAccounts": [
+        "vpnid"
+      ],
+      "exportDownload": [
+        "vpnid",
+        "certref",
+        "data"
+      ],
+      "exportProviders": [],
+      "exportStorePresets": [
+        "vpnid",
+        "data"
+      ],
+      "exportTemplates": [],
+      "exportValidatePresets": [
+        "vpnid",
+        "data"
+      ],
+      "instancesAdd": [
+        "data"
+      ],
+      "instancesAddStaticKey": [
+        "data"
+      ],
+      "instancesDel": [
+        "uuid",
+        "data"
+      ],
+      "instancesDelStaticKey": [
+        "uuid",
+        "data"
+      ],
+      "instancesGenKey": [
+        "type"
+      ],
+      "instancesGet": [
+        "uuid"
+      ],
+      "instancesGetStaticKey": [
+        "uuid"
+      ],
+      "instancesSet": [
+        "uuid",
+        "data"
+      ],
+      "instancesSetStaticKey": [
+        "uuid",
+        "data"
+      ],
+      "instancesToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "serviceKillSession": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestartService": [
+        "id",
+        "data"
+      ],
+      "serviceSearchRoutes": [],
+      "serviceSearchSessions": [],
+      "serviceStartService": [
+        "id",
+        "data"
+      ],
+      "serviceStopService": [
+        "id",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2086,19 +3807,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2137,6 +3854,35 @@ const TOOLS = [
       "routesSetroute",
       "routesToggleroute"
     ],
+    "parameters": {
+      "gatewayStatus": [],
+      "routesAddroute": [
+        "data"
+      ],
+      "routesDelroute": [
+        "uuid",
+        "data"
+      ],
+      "routesGet": [],
+      "routesGetroute": [
+        "uuid"
+      ],
+      "routesReconfigure": [
+        "data"
+      ],
+      "routesSet": [
+        "data"
+      ],
+      "routesSetroute": [
+        "uuid",
+        "data"
+      ],
+      "routesToggleroute": [
+        "uuid",
+        "disabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2157,19 +3903,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2208,6 +3950,35 @@ const TOOLS = [
       "settingsSetGateway",
       "settingsToggleGateway"
     ],
+    "parameters": {
+      "settingsAddGateway": [
+        "data"
+      ],
+      "settingsDelGateway": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetGateway": [
+        "uuid"
+      ],
+      "settingsReconfigure": [
+        "data"
+      ],
+      "settingsSearchGateway": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetGateway": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleGateway": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2228,19 +3999,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2284,6 +4051,48 @@ const TOOLS = [
       "settingsSetDestination",
       "settingsToggleDestination"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceReset": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStats": [],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddDestination": [
+        "data"
+      ],
+      "settingsDelDestination": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetDestination": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetDestination": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleDestination": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2309,19 +4118,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2371,6 +4176,76 @@ const TOOLS = [
       "settingsToggleQueue",
       "settingsToggleRule"
     ],
+    "parameters": {
+      "serviceFlushreload": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceStatistics": [],
+      "settingsAddPipe": [
+        "data"
+      ],
+      "settingsAddQueue": [
+        "data"
+      ],
+      "settingsAddRule": [
+        "data"
+      ],
+      "settingsDelPipe": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelQueue": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetPipe": [
+        "uuid"
+      ],
+      "settingsGetQueue": [
+        "uuid"
+      ],
+      "settingsGetRule": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetPipe": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetQueue": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsTogglePipe": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleQueue": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleRule": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2402,19 +4277,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2469,6 +4340,81 @@ const TOOLS = [
       "settingsReconfigure",
       "settingsSet"
     ],
+    "parameters": {
+      "caCaInfo": [
+        "caref"
+      ],
+      "caCaList": [],
+      "caDel": [
+        "uuid",
+        "data"
+      ],
+      "caGenerateFile": [
+        "uuid",
+        "type",
+        "data"
+      ],
+      "caGet": [],
+      "caRawDump": [
+        "uuid"
+      ],
+      "caSet": [
+        "uuid",
+        "data"
+      ],
+      "certAdd": [
+        "data"
+      ],
+      "certCaInfo": [
+        "caref"
+      ],
+      "certCaList": [],
+      "certDel": [
+        "uuid",
+        "data"
+      ],
+      "certGenerateFile": [
+        "uuid",
+        "type",
+        "data"
+      ],
+      "certGet": [
+        "uuid"
+      ],
+      "certRawDump": [
+        "uuid"
+      ],
+      "certSet": [
+        "uuid",
+        "data"
+      ],
+      "certUserList": [],
+      "crlDel": [
+        "caref",
+        "data"
+      ],
+      "crlGet": [
+        "caref"
+      ],
+      "crlGetOcspInfoData": [
+        "caref"
+      ],
+      "crlRawDump": [
+        "caref"
+      ],
+      "crlSearch": [],
+      "crlSet": [
+        "caref",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsReconfigure": [
+        "data"
+      ],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2505,19 +4451,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2589,6 +4531,123 @@ const TOOLS = [
       "settingsToggleHostOverride",
       "settingsUpdateBlocklist"
     ],
+    "parameters": {
+      "diagnosticsDumpcache": [],
+      "diagnosticsDumpinfra": [],
+      "diagnosticsListinsecure": [],
+      "diagnosticsListlocaldata": [],
+      "diagnosticsListlocalzones": [],
+      "diagnosticsStats": [],
+      "overviewRolling": [
+        "timeperiod",
+        "clients"
+      ],
+      "overviewIsBlockListEnabled": [],
+      "overviewIsEnabled": [],
+      "overviewSearchQueries": [],
+      "overviewTotals": [
+        "maximum"
+      ],
+      "serviceDnsbl": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceReconfigureGeneral": [],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddAcl": [
+        "data"
+      ],
+      "settingsAddForward": [
+        "data"
+      ],
+      "settingsAddHostAlias": [
+        "data"
+      ],
+      "settingsAddHostOverride": [
+        "data"
+      ],
+      "settingsDelAcl": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelForward": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelHostAlias": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelHostOverride": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetAcl": [
+        "uuid"
+      ],
+      "settingsGetForward": [
+        "uuid"
+      ],
+      "settingsGetHostAlias": [
+        "uuid"
+      ],
+      "settingsGetHostOverride": [
+        "uuid"
+      ],
+      "settingsGetNameservers": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetAcl": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetForward": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetHostAlias": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetHostOverride": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleAcl": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleForward": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleHostAlias": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleHostOverride": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsUpdateBlocklist": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2642,19 +4701,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2712,6 +4767,79 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "clientAddClient": [],
+      "clientAddClientBuilder": [
+        "data"
+      ],
+      "clientDelClient": [
+        "uuid",
+        "data"
+      ],
+      "clientGet": [],
+      "clientGetClient": [
+        "uuid"
+      ],
+      "clientGetClientBuilder": [],
+      "clientGetServerInfo": [
+        "uuid"
+      ],
+      "clientListServers": [],
+      "clientPsk": [],
+      "clientSet": [
+        "data"
+      ],
+      "clientSetClient": [
+        "uuid",
+        "data"
+      ],
+      "clientToggleClient": [
+        "uuid",
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serverAddServer": [
+        "uuid",
+        "data"
+      ],
+      "serverDelServer": [
+        "uuid",
+        "data"
+      ],
+      "serverGet": [],
+      "serverGetServer": [
+        "uuid"
+      ],
+      "serverKeyPair": [],
+      "serverSet": [
+        "data"
+      ],
+      "serverSetServer": [
+        "uuid",
+        "data"
+      ],
+      "serverToggleServer": [
+        "uuid",
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceShow": [],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2751,19 +4879,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2842,6 +4966,149 @@ const TOOLS = [
       "validationsToggle",
       "validationsUpdate"
     ],
+    "parameters": {
+      "accountsAdd": [
+        "data"
+      ],
+      "accountsDel": [
+        "uuid",
+        "data"
+      ],
+      "accountsGet": [
+        "uuid"
+      ],
+      "accountsRegister": [
+        "uuid",
+        "data"
+      ],
+      "accountsSet": [
+        "data"
+      ],
+      "accountsToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "accountsUpdate": [
+        "uuid",
+        "data"
+      ],
+      "actionsAdd": [
+        "data"
+      ],
+      "actionsDel": [
+        "uuid",
+        "data"
+      ],
+      "actionsGet": [
+        "uuid"
+      ],
+      "actionsSet": [
+        "data"
+      ],
+      "actionsSftpGetIdentity": [],
+      "actionsSftpTestConnection": [],
+      "actionsSshGetIdentity": [],
+      "actionsSshTestConnection": [],
+      "actionsToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "actionsUpdate": [
+        "uuid",
+        "data"
+      ],
+      "certificatesAdd": [
+        "data"
+      ],
+      "certificatesAutomation": [
+        "uuid"
+      ],
+      "certificatesDel": [
+        "uuid",
+        "data"
+      ],
+      "certificatesGet": [
+        "uuid"
+      ],
+      "certificatesImport": [
+        "uuid"
+      ],
+      "certificatesRemovekey": [
+        "uuid"
+      ],
+      "certificatesRevoke": [
+        "uuid",
+        "data"
+      ],
+      "certificatesSet": [
+        "data"
+      ],
+      "certificatesSign": [
+        "uuid",
+        "data"
+      ],
+      "certificatesToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "certificatesUpdate": [
+        "uuid",
+        "data"
+      ],
+      "serviceConfigtest": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceReset": [],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceSignallcerts": [],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsFetchCronIntegration": [
+        "data"
+      ],
+      "settingsFetchHAProxyIntegration": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetBindPluginStatus": [],
+      "settingsGetGcloudPluginStatus": [],
+      "settingsSet": [
+        "data"
+      ],
+      "validationsAdd": [
+        "data"
+      ],
+      "validationsDel": [
+        "uuid",
+        "data"
+      ],
+      "validationsGet": [
+        "uuid"
+      ],
+      "validationsSet": [
+        "data"
+      ],
+      "validationsToggle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "validationsUpdate": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2901,19 +5168,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -2952,6 +5215,26 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceGetUpsStatus": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2971,19 +5254,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3050,6 +5329,109 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "aclAddAcl": [
+        "data"
+      ],
+      "aclDelAcl": [
+        "uuid",
+        "data"
+      ],
+      "aclGet": [],
+      "aclGetAcl": [
+        "uuid"
+      ],
+      "aclSet": [
+        "data"
+      ],
+      "aclSetAcl": [
+        "uuid",
+        "data"
+      ],
+      "aclToggleAcl": [
+        "uuid",
+        "data"
+      ],
+      "dnsblGet": [],
+      "dnsblSet": [
+        "data"
+      ],
+      "domainAddPrimaryDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainAddSecondaryDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainDelDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainGet": [],
+      "domainGetDomain": [
+        "uuid"
+      ],
+      "domainSearchMasterDomain": [],
+      "domainSearchSlaveDomain": [],
+      "domainSet": [
+        "data"
+      ],
+      "domainSetDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainToggleDomain": [
+        "uuid",
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "generalZoneshow": [
+        "zonename"
+      ],
+      "generalZonetest": [
+        "zonename"
+      ],
+      "recordAddRecord": [
+        "data"
+      ],
+      "recordDelRecord": [
+        "uuid",
+        "data"
+      ],
+      "recordGet": [],
+      "recordGetRecord": [
+        "uuid"
+      ],
+      "recordSet": [
+        "data"
+      ],
+      "recordSetRecord": [
+        "uuid",
+        "data"
+      ],
+      "recordToggleRecord": [
+        "uuid",
+        "data"
+      ],
+      "serviceDnsbl": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3097,19 +5479,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3192,6 +5570,174 @@ const TOOLS = [
       "serviceStop",
       "serviceValidate"
     ],
+    "parameters": {
+      "diagnosticsCaddyfile": [],
+      "diagnosticsConfig": [],
+      "diagnosticsGet": [],
+      "diagnosticsSet": [
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "reverseProxyAddAccessList": [
+        "data"
+      ],
+      "reverseProxyAddBasicAuth": [
+        "data"
+      ],
+      "reverseProxyAddHandle": [
+        "data"
+      ],
+      "reverseProxyAddHeader": [
+        "data"
+      ],
+      "reverseProxyAddLayer4": [
+        "data"
+      ],
+      "reverseProxyAddLayer4Openvpn": [
+        "data"
+      ],
+      "reverseProxyAddReverseProxy": [
+        "data"
+      ],
+      "reverseProxyAddSubdomain": [
+        "data"
+      ],
+      "reverseProxyDelAccessList": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyDelBasicAuth": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyDelHandle": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyDelHeader": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyDelLayer4": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyDelLayer4Openvpn": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyDelReverseProxy": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyDelSubdomain": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyGet": [],
+      "reverseProxyGetAccessList": [
+        "uuid"
+      ],
+      "reverseProxyGetAllReverseDomains": [],
+      "reverseProxyGetBasicAuth": [
+        "uuid"
+      ],
+      "reverseProxyGetHandle": [
+        "uuid"
+      ],
+      "reverseProxyGetHeader": [
+        "uuid"
+      ],
+      "reverseProxyGetLayer4": [
+        "uuid"
+      ],
+      "reverseProxyGetLayer4Openvpn": [
+        "uuid"
+      ],
+      "reverseProxyGetReverseProxy": [
+        "uuid"
+      ],
+      "reverseProxyGetSubdomain": [
+        "uuid"
+      ],
+      "reverseProxySet": [
+        "data"
+      ],
+      "reverseProxySetAccessList": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxySetBasicAuth": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxySetHandle": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxySetHeader": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxySetLayer4": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxySetLayer4Openvpn": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxySetReverseProxy": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxySetSubdomain": [
+        "uuid",
+        "data"
+      ],
+      "reverseProxyToggleHandle": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "reverseProxyToggleLayer4": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "reverseProxyToggleLayer4Openvpn": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "reverseProxyToggleReverseProxy": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "reverseProxyToggleSubdomain": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "serviceValidate": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3255,19 +5801,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3309,6 +5851,29 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceChronyauthdata": [],
+      "serviceChronysources": [],
+      "serviceChronysourcestats": [],
+      "serviceChronytracking": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3331,19 +5896,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3384,6 +5945,30 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "antivirusGet": [],
+      "antivirusSet": [
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceCheckclamav": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3405,19 +5990,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3464,6 +6045,51 @@ const TOOLS = [
       "urlSetUrl",
       "urlToggleUrl"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceFreshclam": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "serviceVersion": [],
+      "urlAddUrl": [
+        "data"
+      ],
+      "urlDelUrl": [
+        "uuid",
+        "data"
+      ],
+      "urlGet": [],
+      "urlGetUrl": [
+        "uuid"
+      ],
+      "urlSet": [
+        "data"
+      ],
+      "urlSetUrl": [
+        "uuid",
+        "data"
+      ],
+      "urlToggleUrl": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3491,19 +6117,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3541,6 +6163,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3559,19 +6200,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3614,6 +6251,26 @@ const TOOLS = [
       "serviceStatus",
       "versionGet"
     ],
+    "parameters": {
+      "alertsGet": [],
+      "bouncersGet": [],
+      "decisionsDelete": [
+        "decisionId"
+      ],
+      "decisionsGet": [],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "hubGet": [],
+      "machinesGet": [],
+      "serviceDebug": [],
+      "serviceReload": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "versionGet": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3637,19 +6294,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3681,6 +6334,9 @@ const TOOLS = [
     "methods": [
       "infoPowerStatus"
     ],
+    "parameters": {
+      "infoPowerStatus": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3693,19 +6349,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3737,6 +6389,9 @@ const TOOLS = [
     "methods": [
       "proofpointEtStatus"
     ],
+    "parameters": {
+      "proofpointEtStatus": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3749,19 +6404,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3793,6 +6444,9 @@ const TOOLS = [
     "methods": [
       "serviceGet"
     ],
+    "parameters": {
+      "serviceGet": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3805,19 +6459,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3886,6 +6536,118 @@ const TOOLS = [
       "whitelistSetWhitelist",
       "whitelistToggleWhitelist"
     ],
+    "parameters": {
+      "cloakAddCloak": [
+        "data"
+      ],
+      "cloakDelCloak": [
+        "uuid",
+        "data"
+      ],
+      "cloakGet": [],
+      "cloakGetCloak": [
+        "uuid"
+      ],
+      "cloakSet": [
+        "data"
+      ],
+      "cloakSetCloak": [
+        "uuid",
+        "data"
+      ],
+      "cloakToggleCloak": [
+        "uuid",
+        "data"
+      ],
+      "dnsblGet": [],
+      "dnsblSet": [
+        "data"
+      ],
+      "forwardAddForward": [
+        "data"
+      ],
+      "forwardDelForward": [
+        "uuid",
+        "data"
+      ],
+      "forwardGet": [],
+      "forwardGetForward": [
+        "uuid"
+      ],
+      "forwardSet": [
+        "data"
+      ],
+      "forwardSetForward": [
+        "uuid",
+        "data"
+      ],
+      "forwardToggleForward": [
+        "uuid",
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serverAddServer": [
+        "data"
+      ],
+      "serverDelServer": [
+        "uuid",
+        "data"
+      ],
+      "serverGet": [],
+      "serverGetServer": [
+        "uuid"
+      ],
+      "serverSet": [
+        "data"
+      ],
+      "serverSetServer": [
+        "uuid",
+        "data"
+      ],
+      "serverToggleServer": [
+        "uuid",
+        "data"
+      ],
+      "serviceDnsbl": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "whitelistAddWhitelist": [
+        "data"
+      ],
+      "whitelistDelWhitelist": [
+        "uuid",
+        "data"
+      ],
+      "whitelistGet": [],
+      "whitelistGetWhitelist": [
+        "uuid"
+      ],
+      "whitelistSet": [
+        "data"
+      ],
+      "whitelistSetWhitelist": [
+        "uuid",
+        "data"
+      ],
+      "whitelistToggleWhitelist": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3935,19 +6697,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -3992,6 +6750,48 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "accountsAddItem": [
+        "data"
+      ],
+      "accountsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "accountsGet": [],
+      "accountsGetItem": [
+        "uuid"
+      ],
+      "accountsSet": [
+        "data"
+      ],
+      "accountsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "accountsToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4017,19 +6817,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4128,6 +6924,201 @@ const TOOLS = [
       "userSetUser",
       "userToggleUser"
     ],
+    "parameters": {
+      "avpairAddAvpair": [
+        "data"
+      ],
+      "avpairDelAvpair": [
+        "uuid",
+        "data"
+      ],
+      "avpairGet": [],
+      "avpairGetAvpair": [
+        "uuid"
+      ],
+      "avpairSet": [
+        "data"
+      ],
+      "avpairSetAvpair": [
+        "uuid",
+        "data"
+      ],
+      "avpairToggleAvpair": [
+        "uuid",
+        "data"
+      ],
+      "clientAddClient": [
+        "data"
+      ],
+      "clientDelClient": [
+        "uuid",
+        "data"
+      ],
+      "clientGet": [],
+      "clientGetClient": [
+        "uuid"
+      ],
+      "clientSearchClient": [],
+      "clientSet": [
+        "data"
+      ],
+      "clientSetClient": [
+        "uuid",
+        "data"
+      ],
+      "clientToggleClient": [
+        "uuid"
+      ],
+      "dhcpAddDhcp": [
+        "data"
+      ],
+      "dhcpDelDhcp": [
+        "uuid",
+        "data"
+      ],
+      "dhcpGet": [],
+      "dhcpGetDhcp": [
+        "uuid"
+      ],
+      "dhcpSet": [
+        "data"
+      ],
+      "dhcpSetDhcp": [
+        "uuid",
+        "data"
+      ],
+      "dhcpToggleDhcp": [
+        "uuid",
+        "data"
+      ],
+      "eapGet": [],
+      "eapSet": [
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "ldapGet": [],
+      "ldapSet": [
+        "data"
+      ],
+      "leaseAddLease": [
+        "data"
+      ],
+      "leaseDelLease": [
+        "uuid",
+        "data"
+      ],
+      "leaseGet": [],
+      "leaseGetLease": [
+        "uuid"
+      ],
+      "leaseSet": [
+        "data"
+      ],
+      "leaseSetLease": [
+        "uuid",
+        "data"
+      ],
+      "leaseToggleLease": [
+        "uuid",
+        "data"
+      ],
+      "proxyAddHomeserver": [
+        "data"
+      ],
+      "proxyAddHomeserverpool": [
+        "data"
+      ],
+      "proxyAddRealm": [
+        "data"
+      ],
+      "proxyDelHomeserver": [
+        "uuid",
+        "data"
+      ],
+      "proxyDelHomeserverpool": [
+        "uuid",
+        "data"
+      ],
+      "proxyDelRealm": [
+        "uuid",
+        "data"
+      ],
+      "proxyGet": [],
+      "proxyGetHomeserver": [
+        "uuid"
+      ],
+      "proxyGetHomeserverpool": [
+        "uuid"
+      ],
+      "proxyGetRealm": [
+        "uuid"
+      ],
+      "proxySearchHomeserver": [],
+      "proxySearchHomeserverpool": [],
+      "proxySearchRealm": [],
+      "proxySet": [
+        "data"
+      ],
+      "proxySetHomeserver": [
+        "uuid",
+        "data"
+      ],
+      "proxySetHomeserverpool": [
+        "uuid",
+        "data"
+      ],
+      "proxySetRealm": [
+        "uuid",
+        "data"
+      ],
+      "proxyToggleHomeserver": [
+        "uuid"
+      ],
+      "proxyToggleHomeserverpool": [
+        "uuid"
+      ],
+      "proxyToggleRealm": [
+        "uuid"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "userAddUser": [
+        "data"
+      ],
+      "userDelUser": [
+        "uuid",
+        "data"
+      ],
+      "userGet": [],
+      "userGetUser": [
+        "uuid"
+      ],
+      "userSearchUser": [],
+      "userSet": [
+        "data"
+      ],
+      "userSetUser": [
+        "uuid",
+        "data"
+      ],
+      "userToggleUser": [
+        "uuid"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4207,19 +7198,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4262,6 +7249,41 @@ const TOOLS = [
       "settingsSetProxy",
       "settingsToggleProxy"
     ],
+    "parameters": {
+      "serviceConfig": [],
+      "serviceReload": [],
+      "serviceRestart": [
+        "uuid"
+      ],
+      "serviceStart": [
+        "uuid"
+      ],
+      "serviceStatus": [
+        "uuid"
+      ],
+      "serviceStop": [
+        "uuid"
+      ],
+      "settingsAddProxy": [
+        "data"
+      ],
+      "settingsDelProxy": [
+        "uuid",
+        "data"
+      ],
+      "settingsGetProxy": [
+        "uuid"
+      ],
+      "settingsSearchProxy": [],
+      "settingsSetProxy": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleProxy": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4285,19 +7307,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4335,6 +7353,31 @@ const TOOLS = [
       "settingsSetItem",
       "settingsToggleItem"
     ],
+    "parameters": {
+      "settingsAddItem": [
+        "data"
+      ],
+      "settingsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetItem": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4353,19 +7396,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4492,6 +7531,305 @@ const TOOLS = [
       "statisticsInfo",
       "statisticsTables"
     ],
+    "parameters": {
+      "exportConfig": [],
+      "exportDiff": [],
+      "exportDownload": [
+        "type"
+      ],
+      "maintenanceCertActions": [],
+      "maintenanceCertDiff": [],
+      "maintenanceCertSync": [],
+      "maintenanceCertSyncBulk": [],
+      "maintenanceFetchCronIntegration": [
+        "data"
+      ],
+      "maintenanceGet": [],
+      "maintenanceSearchCertificateDiff": [],
+      "maintenanceSearchServer": [],
+      "maintenanceServerState": [],
+      "maintenanceServerStateBulk": [],
+      "maintenanceServerWeight": [],
+      "maintenanceServerWeightBulk": [],
+      "maintenanceSet": [
+        "data"
+      ],
+      "serviceConfigtest": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddAcl": [
+        "data"
+      ],
+      "settingsAddAction": [
+        "data"
+      ],
+      "settingsAddBackend": [
+        "data"
+      ],
+      "settingsAddCpu": [
+        "data"
+      ],
+      "settingsAddErrorfile": [
+        "data"
+      ],
+      "settingsAddFcgi": [
+        "data"
+      ],
+      "settingsAddFrontend": [
+        "data"
+      ],
+      "settingsAddGroup": [
+        "data"
+      ],
+      "settingsAddHealthcheck": [
+        "data"
+      ],
+      "settingsAddLua": [
+        "data"
+      ],
+      "settingsAddMapfile": [
+        "data"
+      ],
+      "settingsAddServer": [
+        "data"
+      ],
+      "settingsAddUser": [
+        "data"
+      ],
+      "settingsAddmailer": [
+        "data"
+      ],
+      "settingsAddresolver": [
+        "data"
+      ],
+      "settingsDelAcl": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelAction": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelBackend": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelCpu": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelErrorfile": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelFcgi": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelFrontend": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelGroup": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelHealthcheck": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelLua": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelMapfile": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelServer": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelUser": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelmailer": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelresolver": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetAcl": [
+        "uuid"
+      ],
+      "settingsGetAction": [
+        "uuid"
+      ],
+      "settingsGetBackend": [
+        "uuid"
+      ],
+      "settingsGetCpu": [
+        "uuid"
+      ],
+      "settingsGetErrorfile": [
+        "uuid"
+      ],
+      "settingsGetFcgi": [
+        "uuid"
+      ],
+      "settingsGetFrontend": [
+        "uuid"
+      ],
+      "settingsGetGroup": [
+        "uuid"
+      ],
+      "settingsGetHealthcheck": [
+        "uuid"
+      ],
+      "settingsGetLua": [
+        "uuid"
+      ],
+      "settingsGetMapfile": [
+        "uuid"
+      ],
+      "settingsGetServer": [
+        "uuid"
+      ],
+      "settingsGetUser": [
+        "uuid"
+      ],
+      "settingsGetmailer": [
+        "uuid"
+      ],
+      "settingsGetresolver": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetAcl": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetAction": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetBackend": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetCpu": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetErrorfile": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetFcgi": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetFrontend": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetGroup": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetHealthcheck": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetLua": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetMapfile": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetServer": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetUser": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetmailer": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetresolver": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleBackend": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleCpu": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleFrontend": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleGroup": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleLua": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleServer": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleUser": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsTogglemailer": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleresolver": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "statisticsCounters": [],
+      "statisticsInfo": [],
+      "statisticsTables": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4599,19 +7937,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4646,6 +7980,18 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReload": [
+        "data"
+      ],
+      "serviceTest": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4661,19 +8007,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4712,6 +8054,26 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceReport": [],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4731,19 +8093,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4781,6 +8139,17 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "instanceGet": [],
+      "instanceQuery": [],
+      "instanceSet": [
+        "data"
+      ],
+      "serviceRestart": [],
+      "serviceStart": [],
+      "serviceStatus": [],
+      "serviceStop": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4799,19 +8168,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4850,6 +8215,26 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceNeighbor": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4869,19 +8254,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -4928,6 +8309,46 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "sensorGet": [],
+      "sensorSet": [
+        "data"
+      ],
+      "serverGet": [],
+      "serverSet": [
+        "data"
+      ],
+      "serverserviceReconfigure": [
+        "data"
+      ],
+      "serverserviceRestart": [
+        "data"
+      ],
+      "serverserviceStart": [
+        "data"
+      ],
+      "serverserviceStatus": [],
+      "serverserviceStop": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4955,19 +8376,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5005,6 +8422,25 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5023,19 +8459,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5073,6 +8505,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5091,19 +8542,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5141,6 +8588,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5159,19 +8625,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5209,6 +8671,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5227,19 +8708,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5284,6 +8761,47 @@ const TOOLS = [
       "userSetUser",
       "userToggleUser"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "userAddUser": [
+        "data"
+      ],
+      "userDelUser": [
+        "uuid",
+        "data"
+      ],
+      "userGet": [],
+      "userGetUser": [
+        "uuid"
+      ],
+      "userSet": [
+        "data"
+      ],
+      "userSetUser": [
+        "uuid",
+        "data"
+      ],
+      "userToggleUser": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5309,19 +8827,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5451,6 +8965,346 @@ const TOOLS = [
       "settingsShowconfig",
       "settingsTestconfig"
     ],
+    "parameters": {
+      "bansDelban": [
+        "uuid",
+        "data"
+      ],
+      "bansGet": [],
+      "bansSet": [
+        "data"
+      ],
+      "logsAccesses": [
+        "uuid",
+        "fileno",
+        "page",
+        "perPage",
+        "query"
+      ],
+      "logsErrors": [
+        "uuid",
+        "fileno",
+        "page",
+        "perPage",
+        "query"
+      ],
+      "logsStreamaccesses": [
+        "uuid",
+        "fileno",
+        "page",
+        "perPage",
+        "query"
+      ],
+      "logsStreamerrors": [
+        "uuid",
+        "fileno",
+        "page",
+        "perPage",
+        "query"
+      ],
+      "logsTlsHandshakes": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [],
+      "serviceVts": [],
+      "settingsAddcachePath": [
+        "data"
+      ],
+      "settingsAddcredential": [
+        "data"
+      ],
+      "settingsAddcustompolicy": [
+        "data"
+      ],
+      "settingsAdderrorpage": [
+        "data"
+      ],
+      "settingsAddhttprewrite": [
+        "data"
+      ],
+      "settingsAddhttpserver": [
+        "data"
+      ],
+      "settingsAddipacl": [
+        "data"
+      ],
+      "settingsAddlimitRequestConnection": [
+        "data"
+      ],
+      "settingsAddlimitZone": [
+        "data"
+      ],
+      "settingsAddlocation": [
+        "data"
+      ],
+      "settingsAddnaxsirule": [
+        "data"
+      ],
+      "settingsAddresolver": [
+        "data"
+      ],
+      "settingsAddsecurityHeader": [
+        "data"
+      ],
+      "settingsAddsnifwd": [
+        "data"
+      ],
+      "settingsAddstreamserver": [
+        "data"
+      ],
+      "settingsAddsyslogTarget": [
+        "data"
+      ],
+      "settingsAddtlsFingerprint": [
+        "data"
+      ],
+      "settingsAddupstream": [
+        "data"
+      ],
+      "settingsAddupstreamserver": [
+        "data"
+      ],
+      "settingsAdduserlist": [
+        "data"
+      ],
+      "settingsDelcachePath": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelcredential": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelcustompolicy": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelerrorpage": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelhttprewrite": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelhttpserver": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelipacl": [
+        "uuid",
+        "data"
+      ],
+      "settingsDellimitRequestConnection": [
+        "uuid",
+        "data"
+      ],
+      "settingsDellimitZone": [
+        "uuid",
+        "data"
+      ],
+      "settingsDellocation": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelnaxsirule": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelresolver": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelsecurityHeader": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelsnifwd": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelstreamserver": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelsyslogTarget": [
+        "uuid",
+        "data"
+      ],
+      "settingsDeltlsFingerprint": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelupstream": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelupstreamserver": [
+        "uuid",
+        "data"
+      ],
+      "settingsDeluserlist": [
+        "uuid",
+        "data"
+      ],
+      "settingsDownloadrules": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetcachePath": [
+        "uuid"
+      ],
+      "settingsGetcredential": [
+        "uuid"
+      ],
+      "settingsGetcustompolicy": [
+        "uuid"
+      ],
+      "settingsGeterrorpage": [
+        "uuid"
+      ],
+      "settingsGethttprewrite": [
+        "uuid"
+      ],
+      "settingsGethttpserver": [
+        "uuid"
+      ],
+      "settingsGetipacl": [
+        "uuid"
+      ],
+      "settingsGetlimitRequestConnection": [
+        "uuid"
+      ],
+      "settingsGetlimitZone": [
+        "uuid"
+      ],
+      "settingsGetlocation": [
+        "uuid"
+      ],
+      "settingsGetnaxsirule": [
+        "uuid"
+      ],
+      "settingsGetresolver": [
+        "uuid"
+      ],
+      "settingsGetsecurityHeader": [
+        "uuid"
+      ],
+      "settingsGetsnifwd": [
+        "uuid"
+      ],
+      "settingsGetstreamserver": [
+        "uuid"
+      ],
+      "settingsGetsyslogTarget": [
+        "uuid"
+      ],
+      "settingsGettlsFingerprint": [
+        "uuid"
+      ],
+      "settingsGetupstream": [
+        "uuid"
+      ],
+      "settingsGetupstreamserver": [
+        "uuid"
+      ],
+      "settingsGetuserlist": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetcachePath": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetcredential": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetcustompolicy": [
+        "uuid",
+        "data"
+      ],
+      "settingsSeterrorpage": [
+        "uuid",
+        "data"
+      ],
+      "settingsSethttprewrite": [
+        "uuid",
+        "data"
+      ],
+      "settingsSethttpserver": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetipacl": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetlimitRequestConnection": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetlimitZone": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetlocation": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetnaxsirule": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetresolver": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetsecurityHeader": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetsnifwd": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetstreamserver": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetsyslogTarget": [
+        "uuid",
+        "data"
+      ],
+      "settingsSettlsFingerprint": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetupstream": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetupstreamserver": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetuserlist": [
+        "uuid",
+        "data"
+      ],
+      "settingsShowconfig": [],
+      "settingsTestconfig": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5561,19 +9415,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5611,6 +9461,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5629,19 +9498,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5686,6 +9551,47 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "commandAddCommand": [
+        "data"
+      ],
+      "commandDelCommand": [
+        "uuid",
+        "data"
+      ],
+      "commandGet": [],
+      "commandGetCommand": [
+        "uuid"
+      ],
+      "commandSet": [
+        "data"
+      ],
+      "commandSetCommand": [
+        "uuid",
+        "data"
+      ],
+      "commandToggleCommand": [
+        "uuid",
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5711,19 +9617,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5762,6 +9664,26 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceCheckredis": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5781,19 +9703,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5832,6 +9750,26 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "diagnosticsUpsstatus": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5851,19 +9789,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -5901,6 +9835,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5919,19 +9872,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6028,6 +9977,206 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "addressAddAddress": [
+        "data"
+      ],
+      "addressDelAddress": [
+        "uuid",
+        "data"
+      ],
+      "addressGet": [],
+      "addressGetAddress": [
+        "uuid"
+      ],
+      "addressSet": [
+        "data"
+      ],
+      "addressSetAddress": [
+        "uuid",
+        "data"
+      ],
+      "addressToggleAddress": [
+        "uuid",
+        "data"
+      ],
+      "antispamGet": [],
+      "antispamSet": [
+        "data"
+      ],
+      "domainAddDomain": [
+        "data"
+      ],
+      "domainDelDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainGet": [],
+      "domainGetDomain": [
+        "uuid"
+      ],
+      "domainSet": [
+        "data"
+      ],
+      "domainSetDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainToggleDomain": [
+        "uuid",
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "headerchecksAddHeadercheck": [
+        "data"
+      ],
+      "headerchecksDelHeadercheck": [
+        "uuid",
+        "data"
+      ],
+      "headerchecksGet": [],
+      "headerchecksGetHeadercheck": [
+        "uuid"
+      ],
+      "headerchecksSet": [
+        "data"
+      ],
+      "headerchecksSetHeadercheck": [
+        "uuid",
+        "data"
+      ],
+      "headerchecksToggleHeadercheck": [
+        "uuid",
+        "data"
+      ],
+      "recipientAddRecipient": [
+        "data"
+      ],
+      "recipientDelRecipient": [
+        "uuid",
+        "data"
+      ],
+      "recipientGet": [],
+      "recipientGetRecipient": [
+        "uuid"
+      ],
+      "recipientSet": [
+        "data"
+      ],
+      "recipientSetRecipient": [
+        "uuid",
+        "data"
+      ],
+      "recipientToggleRecipient": [
+        "uuid",
+        "data"
+      ],
+      "recipientbccAddRecipientbcc": [
+        "data"
+      ],
+      "recipientbccDelRecipientbcc": [
+        "uuid",
+        "data"
+      ],
+      "recipientbccGet": [],
+      "recipientbccGetRecipientbcc": [
+        "uuid"
+      ],
+      "recipientbccSet": [
+        "data"
+      ],
+      "recipientbccSetRecipientbcc": [
+        "uuid",
+        "data"
+      ],
+      "recipientbccToggleRecipientbcc": [
+        "uuid",
+        "data"
+      ],
+      "senderAddSender": [
+        "data"
+      ],
+      "senderDelSender": [
+        "uuid",
+        "data"
+      ],
+      "senderGet": [],
+      "senderGetSender": [
+        "uuid"
+      ],
+      "senderSet": [
+        "data"
+      ],
+      "senderSetSender": [
+        "uuid",
+        "data"
+      ],
+      "senderToggleSender": [
+        "uuid",
+        "data"
+      ],
+      "senderbccAddSenderbcc": [
+        "data"
+      ],
+      "senderbccDelSenderbcc": [
+        "uuid",
+        "data"
+      ],
+      "senderbccGet": [],
+      "senderbccGetSenderbcc": [
+        "uuid"
+      ],
+      "senderbccSet": [
+        "data"
+      ],
+      "senderbccSetSenderbcc": [
+        "uuid",
+        "data"
+      ],
+      "senderbccToggleSenderbcc": [
+        "uuid",
+        "data"
+      ],
+      "sendercanonicalAddSendercanonical": [
+        "data"
+      ],
+      "sendercanonicalDelSendercanonical": [
+        "uuid",
+        "data"
+      ],
+      "sendercanonicalGet": [],
+      "sendercanonicalGetSendercanonical": [
+        "uuid"
+      ],
+      "sendercanonicalSet": [
+        "data"
+      ],
+      "sendercanonicalSetSendercanonical": [
+        "uuid",
+        "data"
+      ],
+      "sendercanonicalToggleSendercanonical": [
+        "uuid",
+        "data"
+      ],
+      "serviceCheckrspamd": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6105,19 +10254,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6196,6 +10341,156 @@ const TOOLS = [
       "aclToggleCustomPolicy",
       "aclTogglePolicy"
     ],
+    "parameters": {
+      "serviceDownloadacls": [
+        "data"
+      ],
+      "serviceFetchacls": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRefreshTemplate": [
+        "data"
+      ],
+      "serviceReset": [
+        "data"
+      ],
+      "serviceRestart": [],
+      "serviceStart": [],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddPACMatch": [
+        "data"
+      ],
+      "settingsAddPACProxy": [
+        "data"
+      ],
+      "settingsAddPACRule": [
+        "data"
+      ],
+      "settingsAddRemoteBlacklist": [
+        "data"
+      ],
+      "settingsDelPACMatch": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelPACProxy": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelPACRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelRemoteBlacklist": [
+        "uuid",
+        "data"
+      ],
+      "settingsFetchRBCron": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetPACMatch": [
+        "uuid"
+      ],
+      "settingsGetPACProxy": [
+        "uuid"
+      ],
+      "settingsGetPACRule": [
+        "uuid"
+      ],
+      "settingsGetRemoteBlacklist": [
+        "uuid"
+      ],
+      "settingsSearchRemoteBlacklists": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetPACMatch": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetPACProxy": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetPACRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetRemoteBlacklist": [
+        "uuid",
+        "data"
+      ],
+      "settingsTogglePACRule": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleRemoteBlacklist": [
+        "uuid",
+        "data"
+      ],
+      "templateGet": [],
+      "templateReset": [
+        "data"
+      ],
+      "templateSet": [
+        "data"
+      ],
+      "aclAddCustomPolicy": [
+        "data"
+      ],
+      "aclAddPolicy": [
+        "data"
+      ],
+      "aclApply": [
+        "data"
+      ],
+      "aclDelCustomPolicy": [
+        "uuid",
+        "data"
+      ],
+      "aclDelPolicy": [
+        "uuid",
+        "data"
+      ],
+      "aclGet": [],
+      "aclGetCustomPolicy": [
+        "uuid"
+      ],
+      "aclGetPolicy": [
+        "uuid"
+      ],
+      "aclSet": [
+        "data"
+      ],
+      "aclSetCustomPolicy": [
+        "uuid",
+        "data"
+      ],
+      "aclSetPolicy": [
+        "uuid",
+        "data"
+      ],
+      "aclTest": [
+        "data"
+      ],
+      "aclToggleCustomPolicy": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "aclTogglePolicy": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6255,19 +10550,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6305,6 +10596,21 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceCreatekeytab": [
+        "data"
+      ],
+      "serviceDeletekeytab": [],
+      "serviceGetCheckList": [],
+      "serviceShowkeytab": [],
+      "serviceTestkerblogin": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6323,19 +10629,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6373,6 +10675,25 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6391,19 +10712,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6441,6 +10758,25 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6459,19 +10795,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6635,6 +10967,412 @@ const TOOLS = [
       "staticSetRoute",
       "staticToggleRoute"
     ],
+    "parameters": {
+      "bfdAddNeighbor": [
+        "data"
+      ],
+      "bfdDelNeighbor": [
+        "uuid",
+        "data"
+      ],
+      "bfdGet": [],
+      "bfdGetNeighbor": [
+        "uuid"
+      ],
+      "bfdSet": [
+        "data"
+      ],
+      "bfdSetNeighbor": [
+        "uuid",
+        "data"
+      ],
+      "bfdToggleNeighbor": [
+        "uuid",
+        "data"
+      ],
+      "bgpAddAspath": [
+        "data"
+      ],
+      "bgpAddCommunitylist": [
+        "data"
+      ],
+      "bgpAddNeighbor": [
+        "data"
+      ],
+      "bgpAddPeergroup": [
+        "data"
+      ],
+      "bgpAddPrefixlist": [
+        "data"
+      ],
+      "bgpAddRedistribution": [
+        "data"
+      ],
+      "bgpAddRoutemap": [
+        "data"
+      ],
+      "bgpDelAspath": [
+        "uuid",
+        "data"
+      ],
+      "bgpDelCommunitylist": [
+        "uuid",
+        "data"
+      ],
+      "bgpDelNeighbor": [
+        "uuid",
+        "data"
+      ],
+      "bgpDelPeergroup": [
+        "uuid",
+        "data"
+      ],
+      "bgpDelPrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "bgpDelRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "bgpDelRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "bgpGet": [],
+      "bgpGetAspath": [
+        "uuid"
+      ],
+      "bgpGetCommunitylist": [
+        "uuid"
+      ],
+      "bgpGetNeighbor": [
+        "uuid"
+      ],
+      "bgpGetPeergroup": [
+        "uuid"
+      ],
+      "bgpGetPrefixlist": [
+        "uuid"
+      ],
+      "bgpGetRedistribution": [
+        "uuid"
+      ],
+      "bgpGetRoutemap": [
+        "uuid"
+      ],
+      "bgpSet": [
+        "data"
+      ],
+      "bgpSetAspath": [
+        "uuid",
+        "data"
+      ],
+      "bgpSetCommunitylist": [
+        "uuid",
+        "data"
+      ],
+      "bgpSetNeighbor": [
+        "uuid",
+        "data"
+      ],
+      "bgpSetPeergroup": [
+        "uuid",
+        "data"
+      ],
+      "bgpSetPrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "bgpSetRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "bgpSetRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "bgpToggleAspath": [
+        "uuid",
+        "data"
+      ],
+      "bgpToggleCommunitylist": [
+        "uuid",
+        "data"
+      ],
+      "bgpToggleNeighbor": [
+        "uuid",
+        "data"
+      ],
+      "bgpTogglePeergroup": [
+        "uuid",
+        "data"
+      ],
+      "bgpTogglePrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "bgpToggleRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "bgpToggleRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "diagnosticsBfdcounters": [],
+      "diagnosticsBfdneighbors": [],
+      "diagnosticsBfdsummary": [],
+      "diagnosticsBgpneighbors": [],
+      "diagnosticsBgpsummary": [],
+      "diagnosticsGeneralrunningconfig": [],
+      "diagnosticsOspfdatabase": [],
+      "diagnosticsOspfinterface": [],
+      "diagnosticsOspfoverview": [],
+      "diagnosticsOspfv3interface": [],
+      "diagnosticsOspfv3overview": [],
+      "diagnosticsSearchBgproute4": [],
+      "diagnosticsSearchBgproute6": [],
+      "diagnosticsSearchGeneralroute4": [],
+      "diagnosticsSearchGeneralroute6": [],
+      "diagnosticsSearchOspfneighbor": [],
+      "diagnosticsSearchOspfroute": [],
+      "diagnosticsSearchOspfv3database": [],
+      "diagnosticsSearchOspfv3route": [
+        "format"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "ospf6settingsAddInterface": [
+        "data"
+      ],
+      "ospf6settingsAddNetwork": [
+        "data"
+      ],
+      "ospf6settingsAddPrefixlist": [
+        "data"
+      ],
+      "ospf6settingsAddRedistribution": [
+        "data"
+      ],
+      "ospf6settingsAddRoutemap": [
+        "data"
+      ],
+      "ospf6settingsDelInterface": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsDelNetwork": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsDelPrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsDelRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsDelRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsGet": [],
+      "ospf6settingsGetInterface": [
+        "uuid"
+      ],
+      "ospf6settingsGetNetwork": [
+        "uuid"
+      ],
+      "ospf6settingsGetPrefixlist": [
+        "uuid"
+      ],
+      "ospf6settingsGetRedistribution": [
+        "uuid"
+      ],
+      "ospf6settingsGetRoutemap": [
+        "uuid"
+      ],
+      "ospf6settingsSet": [
+        "data"
+      ],
+      "ospf6settingsSetInterface": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsSetNetwork": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsSetPrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsSetRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsSetRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsToggleInterface": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsToggleNetwork": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsTogglePrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsToggleRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "ospf6settingsToggleRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsAddInterface": [
+        "data"
+      ],
+      "ospfsettingsAddNetwork": [
+        "data"
+      ],
+      "ospfsettingsAddPrefixlist": [
+        "data"
+      ],
+      "ospfsettingsAddRedistribution": [
+        "data"
+      ],
+      "ospfsettingsAddRoutemap": [
+        "data"
+      ],
+      "ospfsettingsDelInterface": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsDelNetwork": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsDelPrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsDelRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsDelRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsGet": [],
+      "ospfsettingsGetInterface": [
+        "uuid"
+      ],
+      "ospfsettingsGetNetwork": [
+        "uuid"
+      ],
+      "ospfsettingsGetPrefixlist": [
+        "uuid"
+      ],
+      "ospfsettingsGetRedistribution": [
+        "uuid"
+      ],
+      "ospfsettingsGetRoutemap": [
+        "uuid"
+      ],
+      "ospfsettingsSet": [
+        "data"
+      ],
+      "ospfsettingsSetInterface": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsSetNetwork": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsSetPrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsSetRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsSetRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsToggleInterface": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsToggleNetwork": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsTogglePrefixlist": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsToggleRedistribution": [
+        "uuid",
+        "data"
+      ],
+      "ospfsettingsToggleRoutemap": [
+        "uuid",
+        "data"
+      ],
+      "ripGet": [],
+      "ripSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "staticAddRoute": [
+        "data"
+      ],
+      "staticDelRoute": [
+        "uuid",
+        "data"
+      ],
+      "staticGet": [],
+      "staticGetRoute": [
+        "uuid"
+      ],
+      "staticSet": [
+        "data"
+      ],
+      "staticSetRoute": [
+        "uuid",
+        "data"
+      ],
+      "staticToggleRoute": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6779,19 +11517,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6864,6 +11598,140 @@ const TOOLS = [
       "tlsSetItem",
       "tlsToggleItem"
     ],
+    "parameters": {
+      "clientsAddItem": [
+        "data"
+      ],
+      "clientsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "clientsGet": [],
+      "clientsGetItem": [
+        "uuid"
+      ],
+      "clientsSet": [
+        "data"
+      ],
+      "clientsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "clientsToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "realmsAddItem": [
+        "data"
+      ],
+      "realmsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "realmsGet": [],
+      "realmsGetItem": [
+        "uuid"
+      ],
+      "realmsSet": [
+        "data"
+      ],
+      "realmsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "realmsToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "rewritesAddItem": [
+        "data"
+      ],
+      "rewritesDelItem": [
+        "uuid",
+        "data"
+      ],
+      "rewritesGet": [],
+      "rewritesGetItem": [
+        "uuid"
+      ],
+      "rewritesSet": [
+        "data"
+      ],
+      "rewritesSetItem": [
+        "uuid",
+        "data"
+      ],
+      "rewritesToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "serversAddItem": [
+        "data"
+      ],
+      "serversDelItem": [
+        "uuid",
+        "data"
+      ],
+      "serversGet": [],
+      "serversGetItem": [
+        "uuid"
+      ],
+      "serversSet": [
+        "data"
+      ],
+      "serversSetItem": [
+        "uuid",
+        "data"
+      ],
+      "serversToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "tlsAddItem": [
+        "data"
+      ],
+      "tlsDelItem": [
+        "uuid",
+        "data"
+      ],
+      "tlsGet": [],
+      "tlsGetItem": [
+        "uuid"
+      ],
+      "tlsSet": [
+        "data"
+      ],
+      "tlsSetItem": [
+        "uuid",
+        "data"
+      ],
+      "tlsToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6917,19 +11785,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -6968,6 +11832,26 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceResetdb": [],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -6987,19 +11871,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7044,6 +11924,57 @@ const TOOLS = [
       "statusSum",
       "statusToggle"
     ],
+    "parameters": {
+      "serviceConfigtest": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsDel": [
+        "nodeType",
+        "uuid"
+      ],
+      "settingsDirty": [],
+      "settingsGet": [
+        "nodeType",
+        "uuid"
+      ],
+      "settingsSearch": [
+        "nodeType",
+        "data"
+      ],
+      "settingsSet": [
+        "nodeType",
+        "uuid",
+        "data"
+      ],
+      "settingsToggle": [
+        "nodeType",
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "statusSum": [
+        "wait"
+      ],
+      "statusToggle": [
+        "nodeType",
+        "id",
+        "action",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7069,19 +12000,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7119,6 +12046,25 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7137,19 +12083,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7194,6 +12136,42 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "localGet": [],
+      "localSet": [
+        "data"
+      ],
+      "localserviceReconfigure": [
+        "data"
+      ],
+      "localserviceRestart": [
+        "data"
+      ],
+      "localserviceStart": [
+        "data"
+      ],
+      "localserviceStatus": [],
+      "localserviceStop": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7219,19 +12197,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7286,6 +12260,70 @@ const TOOLS = [
       "userSetUser",
       "userToggleUser"
     ],
+    "parameters": {
+      "domainAddDomain": [
+        "data"
+      ],
+      "domainDelDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainGet": [],
+      "domainGetDomain": [
+        "uuid"
+      ],
+      "domainSearchDomain": [],
+      "domainSet": [
+        "data"
+      ],
+      "domainSetDomain": [
+        "uuid",
+        "data"
+      ],
+      "domainToggleDomain": [
+        "uuid"
+      ],
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceShowregistrations": [],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "userAddUser": [
+        "data"
+      ],
+      "userDelUser": [
+        "uuid",
+        "data"
+      ],
+      "userGet": [],
+      "userGetUser": [
+        "uuid"
+      ],
+      "userSearchUser": [],
+      "userSet": [
+        "data"
+      ],
+      "userSetUser": [
+        "uuid",
+        "data"
+      ],
+      "userToggleUser": [
+        "uuid"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7321,19 +12359,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7369,6 +12403,24 @@ const TOOLS = [
       "serviceLogs",
       "serviceTest"
     ],
+    "parameters": {
+      "serviceAbort": [
+        "data"
+      ],
+      "serviceInfo": [
+        "data"
+      ],
+      "serviceList": [
+        "details",
+        "data"
+      ],
+      "serviceLogs": [
+        "data"
+      ],
+      "serviceTest": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7385,19 +12437,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7435,6 +12483,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7453,19 +12520,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7504,6 +12567,26 @@ const TOOLS = [
       "settingsIndex",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsIndex": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7523,19 +12606,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7578,6 +12657,44 @@ const TOOLS = [
       "servicesSetItem",
       "servicesToggleItem"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "servicesAddItem": [
+        "data"
+      ],
+      "servicesDelItem": [
+        "uuid",
+        "data"
+      ],
+      "servicesGet": [],
+      "servicesGetItem": [
+        "uuid"
+      ],
+      "servicesSet": [
+        "data"
+      ],
+      "servicesSetItem": [
+        "uuid",
+        "data"
+      ],
+      "servicesToggleItem": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7601,19 +12718,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7663,6 +12776,51 @@ const TOOLS = [
       "statusSet",
       "status"
     ],
+    "parameters": {
+      "authenticationGet": [],
+      "authenticationSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddSubnet": [
+        "data"
+      ],
+      "settingsDelSubnet": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetSubnet": [
+        "uuid"
+      ],
+      "settingsReload": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetSubnet": [
+        "uuid",
+        "data"
+      ],
+      "statusGet": [],
+      "statusIp": [],
+      "statusNet": [],
+      "statusSet": [
+        "data"
+      ],
+      "status": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7693,19 +12851,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7743,6 +12897,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7761,19 +12934,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7822,6 +12991,55 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "inputGet": [],
+      "inputSet": [
+        "data"
+      ],
+      "keyAddKey": [
+        "data"
+      ],
+      "keyDelKey": [
+        "uuid",
+        "data"
+      ],
+      "keyGet": [],
+      "keyGetKey": [
+        "uuid"
+      ],
+      "keySet": [
+        "data"
+      ],
+      "keySetKey": [
+        "uuid",
+        "data"
+      ],
+      "keyToggleKey": [
+        "uuid",
+        "data"
+      ],
+      "outputGet": [],
+      "outputSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7851,19 +13069,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7901,6 +13115,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7919,19 +13152,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -7978,6 +13207,58 @@ const TOOLS = [
       "settingsToggleHost",
       "settingsToggleNetwork"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsDelHost": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelNetwork": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetHost": [
+        "uuid"
+      ],
+      "settingsGetNetwork": [
+        "uuid"
+      ],
+      "settingsSearchHost": [],
+      "settingsSearchNetwork": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetHost": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetNetwork": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleHost": [
+        "uuid",
+        "enabled",
+        "data"
+      ],
+      "settingsToggleNetwork": [
+        "uuid",
+        "enabled",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8005,19 +13286,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8093,6 +13370,138 @@ const TOOLS = [
       "socksaclSetacl",
       "socksaclToggleacl"
     ],
+    "parameters": {
+      "exitaclAddacl": [
+        "data"
+      ],
+      "exitaclDelacl": [
+        "uuid",
+        "data"
+      ],
+      "exitaclGet": [],
+      "exitaclGetacl": [
+        "uuid"
+      ],
+      "exitaclSet": [
+        "data"
+      ],
+      "exitaclSetacl": [
+        "uuid",
+        "data"
+      ],
+      "exitaclToggleacl": [
+        "uuid",
+        "data"
+      ],
+      "generalAddhidservauth": [
+        "data"
+      ],
+      "generalDelhidservauth": [
+        "uuid",
+        "data"
+      ],
+      "generalGet": [],
+      "generalGethidservauth": [
+        "uuid"
+      ],
+      "generalSet": [
+        "data"
+      ],
+      "generalSethidservauth": [
+        "uuid",
+        "data"
+      ],
+      "generalTogglehidservauth": [
+        "uuid",
+        "data"
+      ],
+      "hiddenserviceAddservice": [
+        "data"
+      ],
+      "hiddenserviceDelservice": [
+        "uuid",
+        "data"
+      ],
+      "hiddenserviceGet": [],
+      "hiddenserviceGetservice": [
+        "uuid"
+      ],
+      "hiddenserviceSet": [
+        "data"
+      ],
+      "hiddenserviceSetservice": [
+        "uuid",
+        "data"
+      ],
+      "hiddenserviceToggleservice": [
+        "uuid",
+        "data"
+      ],
+      "hiddenserviceaclAddacl": [
+        "data"
+      ],
+      "hiddenserviceaclDelacl": [
+        "uuid",
+        "data"
+      ],
+      "hiddenserviceaclGet": [],
+      "hiddenserviceaclGetacl": [
+        "uuid"
+      ],
+      "hiddenserviceaclSet": [
+        "data"
+      ],
+      "hiddenserviceaclSetacl": [
+        "uuid",
+        "data"
+      ],
+      "hiddenserviceaclToggleacl": [
+        "uuid",
+        "data"
+      ],
+      "relayGet": [],
+      "relaySet": [
+        "data"
+      ],
+      "serviceCircuits": [],
+      "serviceGetHiddenServices": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "serviceStreams": [],
+      "socksaclAddacl": [
+        "data"
+      ],
+      "socksaclDelacl": [
+        "uuid",
+        "data"
+      ],
+      "socksaclGet": [],
+      "socksaclGetacl": [
+        "uuid"
+      ],
+      "socksaclSet": [
+        "data"
+      ],
+      "socksaclSetacl": [
+        "uuid",
+        "data"
+      ],
+      "socksaclToggleacl": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8149,19 +13558,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8199,6 +13604,25 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8217,19 +13641,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8276,6 +13696,49 @@ const TOOLS = [
       "settingsSetRelay",
       "settingsToggleRelay"
     ],
+    "parameters": {
+      "serviceConfig": [],
+      "serviceGet": [],
+      "serviceReload": [],
+      "serviceRestart": [
+        "uuid"
+      ],
+      "serviceSet": [
+        "data"
+      ],
+      "serviceStart": [
+        "uuid"
+      ],
+      "serviceStatus": [
+        "uuid"
+      ],
+      "serviceStop": [
+        "uuid"
+      ],
+      "settingsAddRelay": [
+        "data"
+      ],
+      "settingsDelRelay": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetRelay": [
+        "uuid"
+      ],
+      "settingsSearchRelay": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetRelay": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleRelay": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8303,19 +13766,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8358,6 +13817,30 @@ const TOOLS = [
       "serviceStop",
       "serviceYearly"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceDaily": [],
+      "serviceHourly": [],
+      "serviceMonthly": [],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceResetdb": [],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "serviceYearly": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8381,19 +13864,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8431,6 +13910,25 @@ const TOOLS = [
       "settingsGet",
       "settingsSet"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8449,19 +13947,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8500,6 +13994,30 @@ const TOOLS = [
       "wolSetHost",
       "wolWakeall"
     ],
+    "parameters": {
+      "wolAddHost": [
+        "data"
+      ],
+      "wolDelHost": [
+        "uuid",
+        "data"
+      ],
+      "wolGet": [],
+      "wolGetHost": [
+        "uuid"
+      ],
+      "wolGetwake": [],
+      "wolSet": [
+        "data"
+      ],
+      "wolSetHost": [
+        "uuid",
+        "data"
+      ],
+      "wolWakeall": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8519,19 +14037,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8579,6 +14093,61 @@ const TOOLS = [
       "settingsToggleAlias",
       "settingsToggleUserparameter"
     ],
+    "parameters": {
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ],
+      "settingsAddAlias": [
+        "data"
+      ],
+      "settingsAddUserparameter": [
+        "data"
+      ],
+      "settingsDelAlias": [
+        "uuid",
+        "data"
+      ],
+      "settingsDelUserparameter": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsGetAlias": [
+        "uuid"
+      ],
+      "settingsGetUserparameter": [
+        "uuid"
+      ],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsSetAlias": [
+        "uuid",
+        "data"
+      ],
+      "settingsSetUserparameter": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleAlias": [
+        "uuid",
+        "data"
+      ],
+      "settingsToggleUserparameter": [
+        "uuid",
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8607,19 +14176,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8657,6 +14222,25 @@ const TOOLS = [
       "serviceStatus",
       "serviceStop"
     ],
+    "parameters": {
+      "generalGet": [],
+      "generalSet": [
+        "data"
+      ],
+      "serviceReconfigure": [
+        "data"
+      ],
+      "serviceRestart": [
+        "data"
+      ],
+      "serviceStart": [
+        "data"
+      ],
+      "serviceStatus": [],
+      "serviceStop": [
+        "data"
+      ]
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8675,19 +14259,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -8728,6 +14308,35 @@ const TOOLS = [
       "settingsSet",
       "settingsStatus"
     ],
+    "parameters": {
+      "networkAdd": [
+        "data"
+      ],
+      "networkDel": [
+        "uuid",
+        "data"
+      ],
+      "networkGet": [
+        "uuid"
+      ],
+      "networkInfo": [
+        "uuid"
+      ],
+      "networkSearch": [],
+      "networkSet": [
+        "uuid",
+        "data"
+      ],
+      "networkToggle": [
+        "uuid",
+        "data"
+      ],
+      "settingsGet": [],
+      "settingsSet": [
+        "data"
+      ],
+      "settingsStatus": []
+    },
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8749,19 +14358,15 @@ const TOOLS = [
         },
         "params": {
           "type": "object",
-          "description": "Parameters for the method (varies by method)",
+          "description": "Arguments for the method. URL path arguments (uuid, enabled, ...) are passed by name; booleans become 1/0. For methods that send a request body, pass it as \"data\" (e.g. {\"uuid\": \"...\", \"data\": {\"alias\": {...}}}); without \"data\", the remaining params form the body. Wrong or missing params return the method signature.",
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del operations)"
+              "description": "Item UUID (for get/set/del/toggle operations)"
             },
             "data": {
               "type": "object",
-              "description": "Configuration data (for set operations)"
-            },
-            "item": {
-              "type": "object",
-              "description": "Item data (for add/set operations)"
+              "description": "Request body (for add/set/search and other POST operations)"
             },
             "searchPhrase": {
               "type": "string",
@@ -11254,6 +16859,43 @@ const METHOD_DOCS = {
   }
 };
 
+// Maps a tool call's params onto the client method's positional arguments.
+// Path arguments become single encoded URL segments, and tool input never reaches
+// the axios request config, so it can't redirect a request or its credentials.
+function buildCallArguments(methodName, signature, input) {
+  const usage = methodName + '(' + signature.join(', ') + ')';
+  let rest = { ...input };
+  const callArgs = [];
+  for (const name of signature) {
+    if (name === 'data') {
+      let body;
+      if ('data' in rest) {
+        body = rest.data;
+        delete rest.data;
+      } else if (Object.keys(rest).length > 0) {
+        body = rest;
+        rest = {};
+      }
+      callArgs.push(body);
+      continue;
+    }
+    const value = rest[name];
+    delete rest[name];
+    if (typeof value === 'boolean') {
+      callArgs.push(value ? '1' : '0');
+    } else if ((typeof value === 'string' && value !== '') || (typeof value === 'number' && Number.isFinite(value))) {
+      callArgs.push(encodeURIComponent(String(value)));
+    } else {
+      throw new Error("Missing or invalid path parameter '" + name + "' (string, number or boolean). Usage: " + usage);
+    }
+  }
+  const unknown = Object.keys(rest);
+  if (unknown.length > 0) {
+    throw new Error('Unknown parameter(s): ' + unknown.join(', ') + '. Usage: ' + usage);
+  }
+  return callArgs;
+}
+
 class OPNsenseMCPServer {
   constructor(config) {
     this.config = config;
@@ -11388,14 +17030,11 @@ class OPNsenseMCPServer {
     
     // Extract params, excluding the method field
     const { method: _, params = {}, ...otherArgs } = args;
-    const callParams = { ...params, ...otherArgs };
-    
-    // Only pass parameters if there are any
-    if (Object.keys(callParams).length > 0) {
-      return await method.call(moduleObj, callParams);
-    } else {
-      return await method.call(moduleObj);
+    if (params === null || typeof params !== 'object' || Array.isArray(params)) {
+      throw new Error("'params' must be an object");
     }
+    const callArgs = buildCallArguments(args.method, tool.parameters[args.method], { ...params, ...otherArgs });
+    return await method.apply(moduleObj, callArgs);
   }
 
   async start() {
