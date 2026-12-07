@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import {
@@ -17034,7 +17037,34 @@ class OPNsenseMCPServer {
       throw new Error("'params' must be an object");
     }
     const callArgs = buildCallArguments(args.method, tool.parameters[args.method], { ...params, ...otherArgs });
+    if (this.config.backupDir) {
+      try {
+        await this.backupConfig();
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        throw new Error('Config backup to ' + this.config.backupDir + ' failed, so the call was not made: ' + reason);
+      }
+    }
     return await method.apply(moduleObj, callArgs);
+  }
+
+  // Saves the running config.xml before every tool call. Any call may change state
+  // (some GET endpoints do), so none is exempt. A config already in the directory,
+  // matched by content hash in the file name, is not written again.
+  async backupConfig() {
+    const response = await this.ensureClient().http.get('/api/core/backup/download/this', { responseType: 'text' });
+    const xml = response.data;
+    if (typeof xml !== 'string' || !xml.startsWith('<?xml')) {
+      throw new Error('/api/core/backup/download/this did not return config.xml');
+    }
+    const digest = createHash('sha256').update(xml).digest('hex').slice(0, 16);
+    const dir = this.config.backupDir;
+    await mkdir(dir, { recursive: true, mode: 0o700 });
+    if ((await readdir(dir)).some(name => name.endsWith('-' + digest + '.xml'))) {
+      return;
+    }
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    await writeFile(join(dir, 'config-' + stamp + '-' + digest + '.xml'), xml, { mode: 0o600, flag: 'wx' });
   }
 
   async start() {
@@ -17056,6 +17086,7 @@ function parseArgs() {
     apiSecret: '',
     verifySsl: true,
     includePlugins: false,
+    backupDir: '',
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -17077,6 +17108,9 @@ function parseArgs() {
         break;
       case '--plugins':
         config.includePlugins = true;
+        break;
+      case '--backup-dir':
+        config.backupDir = args[++i];
         break;
       case '--help':
       case '-h':
@@ -17103,6 +17137,7 @@ Required:
 Options:
   --no-verify-ssl           Disable SSL certificate verification
   --plugins                 Include plugin tools (adds 64 plugin modules)
+  --backup-dir <dir>        Save config.xml to <dir> before every tool call; calls fail if the backup fails
   -h, --help                Show this help message
 
 Environment Variables:
@@ -17111,6 +17146,7 @@ Environment Variables:
   OPNSENSE_API_SECRET       API Secret
   OPNSENSE_VERIFY_SSL       Set to 'false' to disable SSL verification
   INCLUDE_PLUGINS           Set to 'true' to include plugin tools
+  OPNSENSE_BACKUP_DIR       Same as --backup-dir
 
 Examples:
   # Basic usage (24 core modules)
@@ -17155,6 +17191,7 @@ async function main() {
   if (config.includePlugins || process.env.INCLUDE_PLUGINS === 'true') {
     config.includePlugins = true;
   }
+  config.backupDir = config.backupDir || process.env.OPNSENSE_BACKUP_DIR || '';
 
   // Validate required arguments
   if (!config.url || !config.apiKey || !config.apiSecret) {

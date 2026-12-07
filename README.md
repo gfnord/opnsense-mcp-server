@@ -160,6 +160,7 @@ The server accepts configuration through environment variables:
 - `OPNSENSE_API_SECRET` - API secret for authentication (required)
 - `INCLUDE_PLUGINS` - Set to "true" to enable 64 plugin module tools (optional)
 - `OPNSENSE_VERIFY_SSL` - Set to "false" to disable SSL verification (development only)
+- `OPNSENSE_BACKUP_DIR` - Directory for config.xml backups (optional). When set, the server downloads the running config before every tool call and saves it there, skipping configs already saved. If the backup fails, the call is not made. Same as `--backup-dir`.
 
 ## How It Works
 
